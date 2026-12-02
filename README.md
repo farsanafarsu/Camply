@@ -138,3 +138,7 @@ Not built yet:
   real API. Google, TikTok and ChatGPT Ads adapters are stubs. Without a live connection, accounts use the
   sandbox adapter (deterministic demo data) in development.
 - Campaign creation and bulk actions, report sharing and manual entry, AI Copilot, Razorpay recharge.
+
+## Credits
+
+Built by Farsana N · [farsanaa.in](https://farsanaa.in)

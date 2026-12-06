@@ -62,26 +62,42 @@ landing_classic.html. Behaviour lives in static/js/hud.js.
     </div>
   </section>
 
-  <!-- ============ ONE SCREEN (fills orange as you scroll; hud.js sets --p) ============ -->
+  <!-- ============ ONE SCREEN ============
+       The card stays on screen while the section scrolls; an orange bar travels down
+       the rows (each old tab in turn) and settles on Camply. hud.js drives it. -->
   <section class="rank" aria-labelledby="rank-title" data-rank>
-    <div class="hud-container rank-grid">
-      <div class="rank-copy">
-        <h2 id="rank-title"><span class="rank-hl">Four ad managers</span> and a spreadsheet, for every client, every week.</h2>
-        <p>That is how most agencies still check results: Meta, Google, TikTok and ChatGPT Ads in separate tabs, stitched together by hand. Camply puts them on one screen.</p>
-      </div>
-      <div class="rank-card">
-        <ol class="rank-list">
-          <li class="rank-row rank-top">
-            <span class="rank-n">1</span><span class="rank-t">Camply: every client, every platform, one screen</span>
-            <span class="rank-fill" aria-hidden="true"><span class="rank-n">1</span><span class="rank-t">Camply: every client, every platform, one screen</span></span>
+    <div class="rank-sticky">
+      <div class="hud-container rank-grid">
+        <div class="rank-copy">
+          <h2 id="rank-title"><span class="rank-hl">Four ad managers</span> and a spreadsheet, for every client, every week.</h2>
+          <p>That is how most agencies still check results: Meta, Google, TikTok and ChatGPT Ads in separate tabs, stitched together by hand. Camply puts them on one screen.</p>
+        </div>
+        <div class="rank-card">
+          <ol class="rank-list">
+          <li class="rank-row">
+            <span class="rank-n">1</span><span class="rank-t">Meta Ads Manager</span>
+            <span class="rank-fill" aria-hidden="true"><span class="rank-n">1</span><span class="rank-t">Meta Ads Manager</span></span>
           </li>
-          <li class="rank-row"><span class="rank-n">2</span><span class="rank-t">Meta Ads Manager</span></li>
-          <li class="rank-row"><span class="rank-n">3</span><span class="rank-t">Google Ads</span></li>
-          <li class="rank-row"><span class="rank-n">4</span><span class="rank-t">TikTok Ads Manager</span></li>
-          <li class="rank-row"><span class="rank-n">5</span><span class="rank-t">The spreadsheet holding it all together</span></li>
-        </ol>
-        <div class="rank-rule"><span>Tabs you can close</span></div>
-        <span class="rank-note">Illustration</span>
+          <li class="rank-row">
+            <span class="rank-n">2</span><span class="rank-t">Google Ads</span>
+            <span class="rank-fill" aria-hidden="true"><span class="rank-n">2</span><span class="rank-t">Google Ads</span></span>
+          </li>
+          <li class="rank-row">
+            <span class="rank-n">3</span><span class="rank-t">TikTok Ads Manager</span>
+            <span class="rank-fill" aria-hidden="true"><span class="rank-n">3</span><span class="rank-t">TikTok Ads Manager</span></span>
+          </li>
+          <li class="rank-row">
+            <span class="rank-n">4</span><span class="rank-t">The spreadsheet holding it all together</span>
+            <span class="rank-fill" aria-hidden="true"><span class="rank-n">4</span><span class="rank-t">The spreadsheet holding it all together</span></span>
+          </li>
+          <li class="rank-row rank-camply">
+            <span class="rank-n">5</span><span class="rank-t">Camply: every client, every platform, one screen</span>
+            <span class="rank-fill" aria-hidden="true"><span class="rank-n">5</span><span class="rank-t">Camply: every client, every platform, one screen</span></span>
+          </li>
+          </ol>
+          <div class="rank-rule"><span>Tabs you can close</span></div>
+          <span class="rank-note">Illustration</span>
+        </div>
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 /* Camply home page ("HUD" edition) behaviour.
  * - Nav: mobile menu, solid background once scrolled.
  * - Hero: an animated wave of glowing orange dots on a canvas.
- * - "One screen" section: orange fills in as it scrolls into view.
+ * - "One screen" section: an orange bar travels down the rows as you scroll.
  * - Cards fade up as they scroll into view.
  * - GST demo: switching the client's state swaps CGST + SGST for IGST.
  * - Live Indian Standard Time clock.
@@ -134,18 +134,37 @@
     });
   }
 
-  // "One screen" section: orange fills in as it scrolls up the page.
-  // --p goes 0 -> 1 between the section entering at the bottom and reaching mid-screen.
+  // "One screen" section: while the card is pinned, an orange bar sweeps across each
+  // row in turn (in from the left, out to the right) and stays on the last row, Camply.
   var rank = root.querySelector("[data-rank]");
   if (rank && !reduce) {
+    var sticky = rank.querySelector(".rank-sticky");
+    var rows = Array.prototype.slice.call(rank.querySelectorAll(".rank-row"));
     var rankTick = false;
+    var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
     var setRank = function () {
       rankTick = false;
       var r = rank.getBoundingClientRect();
       var vh = window.innerHeight;
-      var start = vh * 0.9, end = vh * 0.35;               // section top from 90% down to 35% down the screen
-      var p = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
-      rank.style.setProperty("--p", p.toFixed(3));
+      var p;
+      if (getComputedStyle(sticky).position === "sticky") {
+        p = clamp01(-r.top / Math.max(1, r.height - vh));       // 0 when pinned, 1 when it lets go
+      } else {
+        p = clamp01((vh * 0.9 - r.top) / (vh * 0.55));          // not pinned: run as it enters
+      }
+      rank.style.setProperty("--p", clamp01(p / 0.15).toFixed(3));   // headline fills first
+      // Rows share the rest of the scroll, one step each. A row sweeps in during the first
+      // half of its step and holds; it sweeps out while the next row sweeps in, so the
+      // bar reads as one bar moving down. The last row, Camply, stays filled.
+      var steps = rows.length;
+      var t = clamp01((p - 0.08) / 0.84) * (steps - 0.5);       // 0 .. last row fully in
+      rows.forEach(function (row, i) {
+        var fill = clamp01((t - i) * 2);
+        var last = i === steps - 1;
+        var clear = last ? 0 : clamp01((t - i - 1) * 2);
+        row.style.setProperty("--in", fill.toFixed(3));
+        row.style.setProperty("--out", clear.toFixed(3));
+      });
     };
     var onRankScroll = function () { if (!rankTick) { rankTick = true; requestAnimationFrame(setRank); } };
     window.addEventListener("scroll", onRankScroll, { passive: true });

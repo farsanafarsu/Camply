@@ -7,8 +7,8 @@
 {% endblock %}
 {% block body %}
 {% comment %}
-Dark "HUD" home page: futuristic, sci-fi interface look in the Camply palette
-(midnight + orange, amber and teal accents). The previous design is kept in
+Dark "HUD" home page in the Camply palette (midnight + orange, amber and teal
+accents), opening with a clean, centred hero over a glowing wave of dots. The previous design is kept in
 landing_classic.html. Behaviour lives in static/js/hud.js.
 {% endcomment %}
 <div class="hud" id="top">
@@ -16,17 +16,18 @@ landing_classic.html. Behaviour lives in static/js/hud.js.
 <header class="hud-nav" data-hud-nav>
   <a class="hud-logo" href="/" aria-label="Camply home">
     {% include "partials/logo.html" %}
-    <span class="hud-logo-word">CAMPLY</span><span class="hud-logo-tag">ADS</span>
+    <span class="hud-logo-word">CAMPLY</span>
   </a>
   <nav class="hud-links" aria-label="Main">
-    <a href="#change">Why Camply</a><span class="hud-rule" aria-hidden="true"></span>
-    <a href="#features">Features</a><span class="hud-rule" aria-hidden="true"></span>
-    <a href="#how">How it works</a><span class="hud-rule" aria-hidden="true"></span>
-    <a href="#platforms">Integrations</a><span class="hud-rule" aria-hidden="true"></span>
+    <a href="#change">Why Camply</a>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#platforms">Integrations</a>
     <a href="#india">For agencies</a>
   </nav>
   <div class="hud-actions">
     <a class="hud-login" href="{% url 'account_login' %}">Log in</a>
+    <a class="hud-pill" href="{% url 'account_signup' %}">Get started <i data-lucide="arrow-up-right"></i></a>
     <button class="hud-menu" type="button" data-hud-menu aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span><span></span>
     </button>
@@ -45,76 +46,20 @@ landing_classic.html. Behaviour lives in static/js/hud.js.
 <main>
 
   <!-- ============ HERO ============ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-grid-bg" aria-hidden="true"></div>
+  <!-- Centred copy over a glowing orange wave of dots (drawn on the canvas by hud.js). -->
+  <section class="wave-hero" aria-labelledby="hero-title">
+    <canvas class="wave-canvas" data-wave aria-hidden="true"></canvas>
+    <div class="wave-shade" aria-hidden="true"></div>
 
-    <!-- Thin HUD frame lines and node points, like a heads-up display -->
-    <svg class="hero-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points="250,250 470,120 970,120 1190,250" />
-      <polyline points="250,250 180,470 300,700" />
-      <polyline points="1190,250 1260,470 1140,700" />
-      <line x1="40" y1="450" x2="180" y2="470" />
-      <line x1="1260" y1="470" x2="1400" y2="450" />
-      <g class="hero-nodes">
-        <circle cx="250" cy="250" r="3"/><circle cx="1190" cy="250" r="3"/>
-        <circle cx="180" cy="470" r="3"/><circle cx="1260" cy="470" r="3"/>
-        <circle cx="470" cy="120" r="2"/><circle cx="970" cy="120" r="2"/>
-      </g>
-    </svg>
-
-    <!-- Edge details -->
-    <div class="hud-dots hud-dots-l" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="hud-dots hud-dots-r" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <span class="hud-tick hud-tick-l" aria-hidden="true">N 08.52° · E 76.93°</span>
-    <span class="hud-tick hud-tick-r" aria-hidden="true">SYS · ONLINE</span>
-    <div class="hud-scroll" aria-hidden="true"><span data-hud-progress></span></div>
-
-    <!-- Centrepiece: a 3D, glowing Camply emblem with platforms in orbit -->
-    <div class="core" data-core aria-hidden="true">
-      <svg class="core-rings" viewBox="0 0 600 600">
-        <circle class="ring ring-a" cx="300" cy="300" r="286"/>
-        <circle class="ring ring-b" cx="300" cy="300" r="250"/>
-        <circle class="ring ring-c" cx="300" cy="300" r="214"/>
-        <circle class="ring ring-d" cx="300" cy="300" r="168"/>
-      </svg>
-      <div class="core-stage">
-        <div class="core-emblem">
-          {% for i in "0123456789abcdef" %}
-          <svg class="core-layer" style="--i:{{ forloop.counter0 }}" viewBox="0 0 32 32"><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2"/></svg>
-          {% endfor %}
-          <svg class="core-layer core-front" viewBox="0 0 32 32">
-            <defs>
-              <linearGradient id="coreFace" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#FFE3D3"/><stop offset=".35" stop-color="#FF9F43"/><stop offset="1" stop-color="#FF6B35"/>
-              </linearGradient>
-            </defs>
-            <path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="url(#coreFace)" stroke-width="3.6" stroke-linecap="round"/>
-            <circle cx="23" cy="16" r="2" fill="#FFF1E8"/>
-          </svg>
-        </div>
-        <div class="core-orbit">
-          <span class="core-sat" style="--a:0deg"><b class="platform-meta">M</b></span>
-          <span class="core-sat" style="--a:90deg"><b class="platform-google">G</b></span>
-          <span class="core-sat" style="--a:180deg"><b class="platform-tiktok">T</b></span>
-          <span class="core-sat" style="--a:270deg"><b class="platform-openai">AI</b></span>
-        </div>
-      </div>
-      <!-- Live readouts with leader lines -->
-      <div class="readout readout-a"><small>Spend</small><strong>₹4,87,320</strong></div>
-      <div class="readout readout-b"><small>Leads</small><strong>2,846</strong></div>
-      <div class="readout readout-c"><small>CPL</small><strong>₹171</strong><em>▼ 27.6%</em></div>
-    </div>
-
-    <div class="hero-copy">
-      <span class="hud-kicker"><span class="hud-live"></span>Ad management for agencies · India</span>
-      <h1 class="hero-title" id="hero-title">Every campaign.<br><span>One platform.</span></h1>
-      <p class="hero-lede">Camply brings Meta, Google, TikTok and ChatGPT Ads for every client into one dashboard, with live results, budgets, GST invoices, approvals and leads.</p>
-    </div>
-
-    <div class="hero-cta">
-      <a class="hud-btn hud-btn-primary" href="{% url 'account_signup' %}">Get started free <i data-lucide="arrow-up-right"></i></a>
-      <a class="hud-btn hud-btn-ghost" href="#change">See what changes</a>
+    <div class="wave-copy">
+      <span class="wave-badge">For agencies running Meta, Google, TikTok &amp; ChatGPT Ads</span>
+      <h1 class="wave-title" id="hero-title">Every campaign, one platform: run every client&rsquo;s ads from a single dashboard.</h1>
+      <p class="wave-lede">Live results, budgets, GST invoices, approvals and leads for every client, together in one calm, clear workspace.</p>
+      <a class="wave-cta" href="{% url 'account_signup' %}">Get started free <i data-lucide="arrow-up-right"></i></a>
+      <dl class="wave-stats">
+        <div><dt>Ad platforms in one view</dt><dd>4</dd></div>
+        <div><dt>Dashboard for every client</dt><dd>1</dd></div>
+      </dl>
     </div>
   </section>
 

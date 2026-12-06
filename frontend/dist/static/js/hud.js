@@ -1,6 +1,6 @@
 /* Camply home page ("HUD" edition) behaviour.
- * - Nav: mobile menu, solid background once scrolled, right-edge scroll progress.
- * - Hero: the 3D emblem leans toward the pointer.
+ * - Nav: mobile menu, solid background once scrolled.
+ * - Hero: an animated wave of glowing orange dots on a canvas.
  * - Cards fade up as they scroll into view.
  * - GST demo: switching the client's state swaps CGST + SGST for IGST.
  * - Live Indian Standard Time clock.
@@ -28,7 +28,6 @@
       if (e.key === "Escape") { nav.classList.remove("is-open"); menu.setAttribute("aria-expanded", "false"); }
     });
   }
-  var progress = root.querySelector("[data-hud-progress]");
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -37,30 +36,100 @@
       ticking = false;
       var y = window.scrollY;
       if (nav) nav.classList.toggle("is-scrolled", y > 8);
-      if (progress) {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.parentNode.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
-      }
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Hero emblem follows the pointer a little
-  var core = root.querySelector("[data-core]");
-  var hero = root.querySelector(".hero");
-  if (core && hero && hover && !reduce) {
-    var stage = core.querySelector(".core-stage");
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      stage.style.setProperty("--ry", (x * 26).toFixed(2) + "deg");
-      stage.style.setProperty("--rx", (y * -18).toFixed(2) + "deg");
-    });
-    hero.addEventListener("pointerleave", function () {
-      stage.style.removeProperty("--ry");
-      stage.style.removeProperty("--rx");
+  // Hero wave: a twisting ribbon of dotted strands that sweeps from the upper left,
+  // dips through the middle and rises to the right, brightest along its centre.
+  // Dots are grouped into a few brightness levels so each frame needs only a
+  // handful of fills. Pauses when off screen; a single still frame with reduced motion.
+  var canvas = root.querySelector("[data-wave]");
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, dpr = 1, strands = 0, step = 0, raf = 0, visible = true;
+    var LEVELS = 12;
+    var colours = [];
+    for (var l = 0; l < LEVELS; l++) {
+      var k = l / (LEVELS - 1);
+      // dim ember -> Camply orange -> amber/peach on the crest
+      var g = Math.round(50 + k * 95 + k * k * 50), b = Math.round(15 + k * 30 + k * k * 45);
+      colours.push("rgba(255," + g + "," + b + "," + (0.12 + k * 0.88).toFixed(3) + ")");
+    }
+    var buckets = [];
+
+    var resize = function () {
+      var rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, Math.round(rect.width * dpr));
+      H = Math.max(1, Math.round(rect.height * dpr));
+      canvas.width = W; canvas.height = H;
+      var narrow = rect.width < 700;
+      strands = narrow ? 30 : 36;               // strands each side of the ribbon's centre
+      step = (narrow ? 6 : 7) * dpr;            // gap between dots along a strand
+    };
+
+    var draw = function (t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < LEVELS; i++) buckets[i] = [];
+      var narrow = W / dpr < 700;
+      for (var x = -step; x < W + step; x += step) {
+        var u = x / W;                                            // 0 .. 1 across
+        // centre line of the ribbon
+        var base = H * (0.62 - 0.36 * Math.cos(Math.PI * (u * 1.25 + 0.12)) + 0.03 * Math.sin(u * 7 + t * 0.4));
+        if (narrow) base = H * (0.5 - 0.22 * Math.cos(Math.PI * (u * 1.25 + 0.12)));
+        // the ribbon twists: its width breathes along the length but never pinches shut
+        var twist = Math.cos(u * 4.2 - t * 0.45);
+        var width = H * (0.1 + 0.2 * Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.05))) * (0.4 + 0.6 * Math.abs(twist));
+        var slant = Math.sin(u * 4.2 - t * 0.45) * step * 1.6;      // leans the dot rows as it twists
+        var facing = 0.6 + 0.4 * Math.abs(twist);
+        for (var sI = -strands; sI <= strands; sI++) {
+          var v = sI / strands;                                    // -1 .. 1 across the ribbon
+          // strands spread out further from the ribbon, thinning into the background
+          var spreadOut = v * (1 + 2.6 * v * v);
+          var px = x + (sI & 1) * step * 0.5 + v * slant;          // stagger rows so no vertical stripes
+          var y = base + spreadOut * width * (twist < 0 ? -1 : 1) + Math.sin(u * 9 + v * 3 + t * 0.7) * H * 0.008;
+          if (y < -4 || y > H + 4) continue;
+          var core = Math.exp(-v * v * 10);
+          var light = (0.07 + core * 0.93) * facing;
+          var level = Math.max(0, Math.min(LEVELS - 1, Math.round(light * (LEVELS - 1))));
+          var size = (0.75 + core * 1.6) * dpr;
+          buckets[level].push(px, y, size);
+        }
+      }
+      for (var lv = 0; lv < LEVELS; lv++) {
+        var list = buckets[lv];
+        if (!list.length) continue;
+        ctx.fillStyle = colours[lv];
+        ctx.beginPath();
+        for (var j = 0; j < list.length; j += 3) ctx.rect(list[j], list[j + 1], list[j + 2], list[j + 2]);
+        ctx.fill();
+      }
+    };
+
+    var start = performance.now();
+    var last = 0;
+    var loop = function (now) {
+      if (now - last > 32) { last = now; draw((now - start) / 1000); }   // about 30 frames a second
+      raf = visible ? requestAnimationFrame(loop) : 0;
+    };
+    resize();
+    if (reduce) {
+      draw(4);
+    } else {
+      raf = requestAnimationFrame(loop);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          if (visible && !raf) raf = requestAnimationFrame(loop);
+        }).observe(canvas);
+      }
+    }
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { resize(); if (reduce) draw(4); }, 120);
     });
   }
 

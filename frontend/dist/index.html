@@ -225,16 +225,35 @@
   </section>
 
   <!-- ============ INDIA / GST ============ -->
-  <section class="hud-section hud-section-alt" id="india">
-    <div class="hud-container">
-      <header class="sec-head">
-        <span class="sec-index">04 <i></i> Made for Indian agencies</span>
-        <h2>Built for how <span class="hl">India bills</span></h2>
+  <section class="bharat" id="india">
+    <div class="hud-container bharat-inner">
+      <div class="bharat-copy">
+        <span class="bharat-eyebrow">Made for Indian agencies</span>
+        <h2>Built for how India bills</h2>
         <p>Rupees with lakh grouping, GST that knows your client's state, and reports in IST. No spreadsheet formulas to fix.</p>
-      </header>
+        <div class="bharat-actions">
+          <a class="bharat-btn" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free</a>
+          <span class="bharat-time">
+            <span class="bharat-time-icon"><i data-lucide="clock-3"></i></span>
+            <span><small>Reports run on IST</small><strong data-ist-clock>11:42 <small>PM IST</small></strong></span>
+          </span>
+        </div>
+      </div>
 
-      <div class="india-grid">
-        <div class="gst" data-gst-demo>
+      <div class="bharat-media" data-gst-demo>
+        <div class="bharat-back">
+          <span class="b-kicker">Client wallet · Kovalam Bay Resorts</span>
+          <strong class="bharat-amount">₹4,87,320</strong>
+          <span class="b-not">not <s>₹487,320</s> · lakhs and crores everywhere</span>
+          <div class="wallet-bar" role="img" aria-label="Wallet split: ad spend 62%, agency fee 21%, GST 4%, balance 13%">
+            <span style="--w:62%;--c:#FFF1E8"></span><span style="--w:21%;--c:#FF6B35"></span><span style="--w:4%;--c:#FF9F43"></span><span style="--w:13%;--c:#22B8A5"></span>
+          </div>
+          <ul class="wallet-legend">
+            <li><i style="--c:#FFF1E8"></i>Ad spend</li><li><i style="--c:#FF6B35"></i>Agency fee</li><li><i style="--c:#FF9F43"></i>GST</li><li><i style="--c:#22B8A5"></i>Balance</li>
+          </ul>
+        </div>
+
+        <div class="bharat-front">
           <div class="gst-switch" role="radiogroup" aria-label="Where is the client registered?">
             <span>Client in</span>
             <button type="button" role="radio" aria-checked="true" class="is-on" data-state="Kerala">Kerala</button>
@@ -263,39 +282,8 @@ Lakeside Media</span>
             <div class="inv-total"><span>Total</span><strong>₹29,500.00</strong></div>
             <span class="inv-stamp">PAID</span>
           </article>
-          <p class="gst-caption">Switch the client's state. Camply picks <strong data-gst-rule>CGST + SGST</strong> automatically.</p>
         </div>
-
-        <div class="bento">
-          <div class="hud-card bento-tile" data-reveal>
-            <span class="b-kicker">Indian number format</span>
-            <strong class="b-big">₹4,87,320</strong>
-            <span class="b-not">not <s>₹487,320</s></span>
-            <p>Lakhs and crores everywhere: dashboards, reports, invoices and exports.</p>
-          </div>
-          <div class="hud-card bento-tile" data-reveal>
-            <span class="b-kicker">GST, done right</span>
-            <strong class="b-big">18%</strong>
-            <div class="b-split"><span>CGST 9%</span><span>+</span><span>SGST 9%</span><span class="or">or</span><span>IGST 18%</span></div>
-            <p>Picked from the client's state, with SAC codes and invoice numbers per financial year.</p>
-          </div>
-          <div class="hud-card bento-tile" data-reveal>
-            <span class="b-kicker">Asia/Kolkata</span>
-            <strong class="b-big b-time" data-ist-clock>11:42 <small>PM</small></strong>
-            <span class="b-sync"><span class="hud-live"></span>Last sync 4 min ago</span>
-            <p>Every report and alert runs on Indian Standard Time.</p>
-          </div>
-          <div class="hud-card bento-tile" data-reveal>
-            <span class="b-kicker">Client wallet</span>
-            <div class="wallet-bar" role="img" aria-label="Wallet split: ad spend 62%, agency fee 21%, GST 4%, balance 13%">
-              <span style="--w:62%;--c:#FFF1E8"></span><span style="--w:21%;--c:#FF6B35"></span><span style="--w:4%;--c:#FF9F43"></span><span style="--w:13%;--c:#22B8A5"></span>
-            </div>
-            <ul class="wallet-legend">
-              <li><i style="--c:#FFF1E8"></i>Ad spend</li><li><i style="--c:#FF6B35"></i>Agency fee</li><li><i style="--c:#FF9F43"></i>GST</li><li><i style="--c:#22B8A5"></i>Balance</li>
-            </ul>
-            <p>Ad spend, fees and GST kept apart, so every rupee is accounted for.</p>
-          </div>
-        </div>
+        <p class="gst-caption">Switch the client's state. Camply picks <strong data-gst-rule>CGST + SGST</strong> automatically.</p>
       </div>
     </div>
   </section>

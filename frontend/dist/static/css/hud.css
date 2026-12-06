@@ -519,8 +519,6 @@ body:has(.hud) { background: #0B0C11; }
 .status.is-limited { color: var(--h-amber); }
 
 /* India / GST */
-.india-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-.gst { display: grid; gap: 18px; }
 .gst-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .gst-switch span { font: 500 .62rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--h-muted); margin-right: 6px; }
 .gst-switch button {
@@ -560,23 +558,66 @@ body:has(.hud) { background: #0B0C11; }
 .gst-caption { margin: 0; color: var(--h-muted); font-size: .95rem; }
 .gst-caption strong { color: var(--h-amber); }
 
-.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.bento-tile { padding: 24px; display: grid; gap: 10px; align-content: start; }
 .b-kicker { font: 500 .6rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--h-dim); }
-.b-big { font: 700 1.7rem/1.1 var(--f-display); color: var(--h-text); }
-.b-big small { font-size: .7rem; letter-spacing: .14em; color: var(--h-amber); }
 .b-not { font: 400 .76rem/1 var(--f-mono); color: var(--h-dim); }
 .b-not s { text-decoration-color: var(--h-orange); }
-.bento-tile p { margin: 0; color: var(--h-muted); font-size: .9rem; line-height: 1.55; }
-.b-split { display: flex; flex-wrap: wrap; gap: 6px; font: 500 .62rem/1 var(--f-mono); color: var(--h-muted); }
-.b-split span:not(.or) { padding: 5px 7px; border: 1px solid var(--h-line-2); }
-.b-split .or { align-self: center; color: var(--h-orange); }
-.b-sync { display: inline-flex; align-items: center; gap: 8px; font: 500 .66rem/1 var(--f-mono); color: var(--h-teal-text); }
 .wallet-bar { display: flex; height: 12px; gap: 3px; margin: 8px 0 4px; }
 .wallet-bar span { width: var(--w); background: var(--c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
 .wallet-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 .66rem/1 var(--f-mono); color: var(--h-muted); }
 .wallet-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .wallet-legend i { width: 8px; height: 8px; background: var(--c); }
+
+/* India: copy on the left; on the right a wallet panel sits behind and the tax invoice
+   overlaps it in front, with the state switch floating on the invoice's corner. */
+.bharat { position: relative; overflow: hidden; padding: clamp(90px, 12vw, 150px) 0; background: linear-gradient(180deg, var(--h-bg-2), var(--h-bg)); border-block: 1px solid var(--h-line); }
+.bharat-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+.bharat-eyebrow { display: inline-flex; align-items: center; gap: 12px; font: italic 400 1.12rem/1 var(--f-body); color: var(--h-orange); }
+.bharat-eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+.hud .bharat-copy h2 { margin: 20px 0 0; max-width: 12ch; font: 700 clamp(2.3rem, 4.4vw, 3.9rem)/1.08 var(--f-display); letter-spacing: -0.035em; }
+.bharat-copy p { margin: 22px 0 0; max-width: 44ch; color: var(--h-muted); font-size: 1.02rem; line-height: 1.65; }
+.bharat-actions { margin-top: 34px; display: flex; align-items: center; flex-wrap: wrap; gap: 18px 30px; }
+.hud .bharat-btn {
+  display: inline-flex; padding: 16px 28px; border-radius: 4px; background: var(--h-orange); color: #171923; font: 700 .95rem/1 var(--f-body);
+  box-shadow: 0 12px 30px rgba(255, 107, 53, .3); transition: transform .2s, box-shadow .2s;
+}
+.hud .bharat-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(255, 107, 53, .45); }
+.bharat-time { display: inline-flex; align-items: center; gap: 12px; }
+.bharat-time-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--h-line-2); color: var(--h-orange); }
+.bharat-time small { display: block; font: 500 .66rem/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--h-dim); }
+.bharat-time strong { display: block; margin-top: 6px; font: 700 1.1rem/1 var(--f-display); color: var(--h-text); }
+.bharat-time strong small { display: inline; font-size: .66rem; letter-spacing: .1em; color: var(--h-amber); text-transform: none; }
+
+.bharat-media { position: relative; padding-top: 220px; }
+.bharat-back {
+  position: absolute; top: 0; right: 0; width: 64%; height: 440px; padding: 26px 28px; border-radius: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  background:
+    radial-gradient(80% 80% at 90% 8%, rgba(34, 184, 165, .32), transparent 60%),
+    radial-gradient(80% 70% at 10% 100%, rgba(255, 107, 53, .38), transparent 60%),
+    linear-gradient(160deg, #1E2130, #12131B);
+  border: 1px solid var(--h-line-2); box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+}
+.bharat-amount { font: 700 2.3rem/1 var(--f-display); letter-spacing: -0.03em; color: var(--h-text); }
+.bharat-back .wallet-bar { margin-top: 10px; }
+.bharat-front { position: relative; z-index: 2; width: 80%; }
+.hud .bharat-front .invoice { padding-top: 48px; background: #171923; border-radius: 14px; box-shadow: 0 40px 80px rgba(0, 0, 0, .6); }
+.bharat-front .gst-switch {
+  position: absolute; z-index: 3; right: -28px; top: -26px; padding: 6px 6px 6px 16px; border-radius: 99px; flex-wrap: nowrap;
+  background: rgba(11, 12, 17, .92); border: 1px solid var(--h-line-2); box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.bharat-front .gst-switch button { clip-path: none; border-radius: 99px; border-color: transparent; }
+.bharat-media .gst-caption { margin-top: 26px; }
+@media (max-width: 900px) {
+  .bharat-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bharat-media { padding-top: 196px; }
+  .bharat-back { width: 92%; height: 260px; padding: 20px; }
+  .bharat-amount { font-size: 1.8rem; }
+  .bharat-front { width: 100%; }
+  .bharat-front .gst-switch { right: 10px; }
+}
 
 /* Final CTA */
 .finale { padding: 40px 0 clamp(80px, 12vw, 140px); }
@@ -647,7 +688,6 @@ body:has(.hud) { background: #0B0C11; }
 @media (max-width: 900px) {
   .rank-grid { grid-template-columns: 1fr; }
   .feature-grid, .feature-grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .india-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -660,7 +700,7 @@ body:has(.hud) { background: #0B0C11; }
   .wave-lede { font-size: .98rem; }
   .wave-cta { width: 100%; justify-content: center; padding: 15px 22px; }
   .wave-stats { margin-top: 24px; gap: 40px; }
-  .feature-grid, .feature-grid-4, .bento { grid-template-columns: 1fr; }
+  .feature-grid, .feature-grid-4 { grid-template-columns: 1fr; }
   .inv-to { grid-template-columns: 1fr 1fr; }
   .inv-kind { grid-column: 1 / -1; width: fit-content; }
   .hud-btn { width: 100%; justify-content: center; }
@@ -722,7 +762,6 @@ body:has(.hud) { background: #0B0C11; }
   .inv-lines { font-size: .86rem; gap: 10px 12px; }
   .inv-total strong { font-size: 1.3rem; }
   .inv-stamp { position: static; justify-self: start; transform: rotate(-4deg); font-size: .72rem; padding: 6px 10px; }
-  .bento-tile { padding: 20px 18px; }
   .b-big { font-size: 1.5rem; }
 
   .finale { padding: 16px 0 64px; }

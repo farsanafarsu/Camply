@@ -1,6 +1,7 @@
 /* Camply home page ("HUD" edition) behaviour.
  * - Nav: mobile menu, solid background once scrolled.
  * - Hero: an animated wave of glowing orange dots on a canvas.
+ * - "One screen" section: orange fills in as it scrolls into view.
  * - Cards fade up as they scroll into view.
  * - GST demo: switching the client's state swaps CGST + SGST for IGST.
  * - Live Indian Standard Time clock.
@@ -131,6 +132,25 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () { resize(); if (reduce) draw(4); }, 120);
     });
+  }
+
+  // "One screen" section: orange fills in as it scrolls up the page.
+  // --p goes 0 -> 1 between the section entering at the bottom and reaching mid-screen.
+  var rank = root.querySelector("[data-rank]");
+  if (rank && !reduce) {
+    var rankTick = false;
+    var setRank = function () {
+      rankTick = false;
+      var r = rank.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var start = vh * 0.9, end = vh * 0.35;               // section top from 90% down to 35% down the screen
+      var p = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+      rank.style.setProperty("--p", p.toFixed(3));
+    };
+    var onRankScroll = function () { if (!rankTick) { rankTick = true; requestAnimationFrame(setRank); } };
+    window.addEventListener("scroll", onRankScroll, { passive: true });
+    window.addEventListener("resize", onRankScroll);
+    setRank();
   }
 
   // Reveal on scroll

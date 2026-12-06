@@ -74,13 +74,27 @@
     </div>
   </section>
 
-  <!-- ============ STATS STRIP ============ -->
-  <section class="strip" aria-label="At a glance">
-    <div class="hud-container strip-grid">
-      <div><strong>04</strong><span>Ad platforms in one view</span></div>
-      <div><strong>₹</strong><span>INR with Indian number format</span></div>
-      <div><strong>18%</strong><span>GST invoices, CGST/SGST or IGST</span></div>
-      <div><strong>07</strong><span>Roles, from owner to client</span></div>
+  <!-- ============ ONE SCREEN (fills orange as you scroll; hud.js sets --p) ============ -->
+  <section class="rank" aria-labelledby="rank-title" data-rank>
+    <div class="hud-container rank-grid">
+      <div class="rank-copy">
+        <h2 id="rank-title"><span class="rank-hl">Four ad managers</span> and a spreadsheet, for every client, every week.</h2>
+        <p>That is how most agencies still check results: Meta, Google, TikTok and ChatGPT Ads in separate tabs, stitched together by hand. Camply puts them on one screen.</p>
+      </div>
+      <div class="rank-card">
+        <ol class="rank-list">
+          <li class="rank-row rank-top">
+            <span class="rank-n">1</span><span class="rank-t">Camply: every client, every platform, one screen</span>
+            <span class="rank-fill" aria-hidden="true"><span class="rank-n">1</span><span class="rank-t">Camply: every client, every platform, one screen</span></span>
+          </li>
+          <li class="rank-row"><span class="rank-n">2</span><span class="rank-t">Meta Ads Manager</span></li>
+          <li class="rank-row"><span class="rank-n">3</span><span class="rank-t">Google Ads</span></li>
+          <li class="rank-row"><span class="rank-n">4</span><span class="rank-t">TikTok Ads Manager</span></li>
+          <li class="rank-row"><span class="rank-n">5</span><span class="rank-t">The spreadsheet holding it all together</span></li>
+        </ol>
+        <div class="rank-rule"><span>Tabs you can close</span></div>
+        <span class="rank-note">Illustration</span>
+      </div>
     </div>
   </section>
 

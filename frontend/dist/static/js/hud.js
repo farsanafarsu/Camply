@@ -173,6 +173,79 @@
     setRank();
   }
 
+  // How it works: while the section is pinned, scrolling moves through the steps. The lens
+  // travels across the blurred word (showing it sharp inside), a line runs from the lens to
+  // the active dot, and the orange track and counter follow. Unpinned (phones, short
+  // screens, reduced motion) the steps light up as they reach the middle of the screen.
+  var how = root.querySelector("[data-how]");
+  if (how) {
+    var howSticky = how.querySelector(".howto-sticky");
+    var howInner = how.querySelector(".howto-inner");
+    var howList = how.querySelector(".howto-steps");
+    var howSteps = Array.prototype.slice.call(how.querySelectorAll(".howto-step"));
+    var howDots = howSteps.map(function (li) { return li.querySelector(".howto-dot"); });
+    var howWord = how.querySelector(".howto-word");
+    var howSharp = how.querySelector(".howto-sharp");
+    var howLens = how.querySelector(".howto-lens");
+    var howLine = how.querySelector(".howto-wire line");
+    var howGrad = how.querySelector(".howto-wire linearGradient");
+    var howCount = how.querySelector(".howto-count b");
+    var howN = howSteps.length, howOn = -1, howTick = false;
+    var clampHow = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var setStep = function (i) {
+      if (i === howOn) return;
+      howOn = i;
+      howSteps.forEach(function (li, k) { li.classList.toggle("is-on", k === i); });
+      howCount.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+    };
+    var setAttrs = function (el, o) { for (var k in o) el.setAttribute(k, o[k].toFixed(1)); };
+    var setHow = function () {
+      howTick = false;
+      var vh = window.innerHeight;
+      if (getComputedStyle(howSticky).position !== "sticky") {
+        var idx = 0;
+        howSteps.forEach(function (li, k) { if (li.getBoundingClientRect().top < vh * 0.6) idx = k; });
+        setStep(idx);
+        howList.style.setProperty("--fill", howSteps[idx].offsetTop + "px");
+        return;
+      }
+      var r = how.getBoundingClientRect();
+      var p = clampHow(-r.top / Math.max(1, r.height - vh));
+      var f = p * (howN - 1);
+      setStep(Math.round(f));
+
+      // Everything below is measured relative to the pinned container
+      var box = howInner.getBoundingClientRect();
+      var dotX = howDots.map(function (d) { var b = d.getBoundingClientRect(); return b.left + b.width / 2 - box.left; });
+      var d0 = howDots[0].getBoundingClientRect();
+      var dotY = d0.top + d0.height / 2 - box.top;
+      var i0 = Math.min(howN - 2, Math.floor(f)), fr = f - i0;
+      var fx = dotX[i0] + (dotX[i0 + 1] - dotX[i0]) * fr;
+      howList.style.setProperty("--fill", (fx - dotX[0]).toFixed(1) + "px");
+
+      // Lens path across the word: starts on the lower line, ends on the upper one
+      var w = howWord.getBoundingClientRect();
+      var wx = w.left - box.left, wy = w.top - box.top;
+      var t = f / (howN - 1);
+      var L = howLens.offsetWidth;
+      var lx = wx + w.width * (0.1 + 0.8 * t);
+      var ly = wy + w.height * (0.66 - 0.36 * t + 0.05 * Math.sin(t * Math.PI * 3));   // bottom line to top line
+      howLens.style.transform = "translate(" + (lx - L / 2).toFixed(1) + "px," + (ly - L / 2).toFixed(1) + "px)";
+      howSharp.style.clipPath = "circle(" + (L / 2 - 3).toFixed(1) + "px at " + (lx - wx).toFixed(1) + "px " + (ly - wy).toFixed(1) + "px)";
+
+      // Line from the dot to the edge of the lens, fading out toward the dot
+      var vx = fx - lx, vy = dotY - ly, len = Math.max(1, Math.hypot(vx, vy));
+      var ex = lx + vx / len * L / 2, ey = ly + vy / len * L / 2;
+      setAttrs(howLine, { x1: fx, y1: dotY, x2: ex, y2: ey });
+      setAttrs(howGrad, { x1: fx, y1: dotY, x2: ex, y2: ey });
+    };
+    var onHowScroll = function () { if (!howTick) { howTick = true; requestAnimationFrame(setHow); } };
+    window.addEventListener("scroll", onHowScroll, { passive: true });
+    window.addEventListener("resize", onHowScroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onHowScroll);
+    setHow();
+  }
+
   // Features rim: the cards sit edge to edge on a curved rim (a slice of a cylinder seen
   // from inside, so the outer cards turn in toward you). Dragging, sideways swipes and
   // the arrow keys turn the rim; on release it glides and snaps to the nearest card.

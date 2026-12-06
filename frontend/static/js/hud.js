@@ -2,6 +2,7 @@
  * - Nav: mobile menu, solid background once scrolled.
  * - Hero: an animated wave of glowing orange dots on a canvas.
  * - "One screen" section: an orange bar travels down the rows as you scroll.
+ * - Features: a curved, swipeable row of cards (cover flow).
  * - Cards fade up as they scroll into view.
  * - GST demo: switching the client's state swaps CGST + SGST for IGST.
  * - Live Indian Standard Time clock.
@@ -170,6 +171,38 @@
     window.addEventListener("scroll", onRankScroll, { passive: true });
     window.addEventListener("resize", onRankScroll);
     setRank();
+  }
+
+  // Features cover flow: each card leans by its distance from the centre of the row,
+  // so the row curves like a carousel. Starts on the middle card.
+  var flow = root.querySelector("[data-flow]");
+  if (flow) {
+    var cards = Array.prototype.slice.call(flow.children);
+    var flowTick = false;
+    var bend = function () {
+      flowTick = false;
+      var box = flow.getBoundingClientRect();
+      var mid = box.left + box.width / 2;
+      cards.forEach(function (card) {
+        var r = card.getBoundingClientRect();
+        var d = (r.left + r.width / 2 - mid) / (r.width + 20);
+        d = Math.max(-3.2, Math.min(3.2, d));
+        card.style.setProperty("--d", d.toFixed(3));
+      });
+    };
+    var onFlow = function () { if (!flowTick) { flowTick = true; requestAnimationFrame(bend); } };
+    flow.addEventListener("scroll", onFlow, { passive: true });
+    window.addEventListener("resize", onFlow);
+    var middle = cards[Math.floor(cards.length / 2)];
+    if (middle) flow.scrollLeft = middle.offsetLeft - (flow.clientWidth - middle.offsetWidth) / 2;
+    bend();
+    // Arrow keys move one card at a time when the row has focus
+    flow.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var step = cards[0].offsetWidth + 20;
+      flow.scrollBy({ left: e.key === "ArrowRight" ? step : -step, behavior: reduce ? "auto" : "smooth" });
+    });
   }
 
   // Reveal on scroll

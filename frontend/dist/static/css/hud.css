@@ -264,6 +264,78 @@ body:has(.hud) { background: #0B0C11; }
 .st-btn-line { border: 1px solid var(--h-line-2); color: var(--h-text); font-weight: 500; }
 .st-btn-line:hover { border-color: var(--h-orange); color: #fff; }
 
+/* Features: cloudy glow, centred heading, curved row of tall cards (cover flow) */
+.flow { position: relative; isolation: isolate; overflow: hidden; padding: clamp(96px, 12vw, 150px) 0 clamp(72px, 9vw, 110px);
+  background: linear-gradient(180deg, var(--h-bg) 0%, #1a1220 30%, #24151a 62%, var(--h-bg) 100%); }
+.flow-clouds {   /* soft clouds: blurred glows plus a faint noise texture */
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(30% 24% at 28% 30%, rgba(255, 159, 67, .16), transparent 70%),
+    radial-gradient(34% 26% at 72% 26%, rgba(255, 107, 53, .14), transparent 70%),
+    radial-gradient(40% 30% at 50% 48%, rgba(255, 241, 232, .08), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgba(255, 107, 53, .18), transparent 70%);
+  filter: blur(8px);
+}
+.flow-clouds::after {
+  content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .75  0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 900px 900px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 80%); mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 80%);
+}
+.flow-head { display: grid; justify-items: center; gap: 22px; text-align: center; }
+.flow-head h2 {
+  margin: 0; font: 600 clamp(2.2rem, 5vw, 4rem)/1.12 var(--f-display); letter-spacing: -0.025em; color: #fff;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, .45);
+}
+.flow-head h2 span { color: var(--h-orange); }
+.flow-head p { margin: 0; max-width: 58ch; font: 400 1rem/1.65 var(--f-body); color: #D2D3DA; }
+.hud .flow-cta {
+  margin-top: 6px; display: inline-flex; align-items: center; padding: 13px 24px; border-radius: 99px;
+  font: 600 .92rem/1 var(--f-body); color: #171923;
+  background: linear-gradient(90deg, #FFE3D3, #FF9F43 60%, #FF6B35);
+  box-shadow: 0 0 0 1px rgba(255, 241, 232, .5) inset, 0 10px 30px rgba(255, 107, 53, .35);
+  transition: transform .2s, box-shadow .2s;
+}
+.hud .flow-cta:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 241, 232, .6) inset, 0 14px 36px rgba(255, 107, 53, .5); }
+
+.flow-stage { margin-top: clamp(48px, 6vw, 80px); perspective: 1400px; }
+.flow-track {
+  --card: clamp(220px, 22vw, 300px);
+  display: flex; gap: clamp(14px, 1.6vw, 24px); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; transform-style: preserve-3d;
+  padding: 30px calc(50% - var(--card) / 2) 40px;
+}
+.flow-track::-webkit-scrollbar { display: none; }
+.flow-track:focus-visible { outline: none; }
+.flow-card {
+  --d: 0;   /* distance from the centre, in cards; set by hud.js */
+  flex: none; width: var(--card); aspect-ratio: 3 / 4.1; scroll-snap-align: center;
+  position: relative; display: grid; align-content: end; padding: 22px; border-radius: 26px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 30px 60px rgba(0, 0, 0, .45);
+  transform: rotateY(calc(var(--d) * -22deg)) translateZ(calc(var(--d) * var(--d) * -18px)) translateY(calc(var(--d) * var(--d) * 12px));
+  transform-origin: 50% 50%; transition: transform .12s linear;
+}
+.flow-card::after {   /* text side darkens toward the bottom */
+  content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, transparent 30%, rgba(11, 12, 17, .85) 78%);
+}
+.flow-a { background: radial-gradient(120% 80% at 70% 10%, #FF9F43, #B8441B 55%, #2a1610); }
+.flow-b { background: radial-gradient(120% 80% at 30% 10%, #FFD2B0, #FF6B35 50%, #3a1a10); }
+.flow-c { background: radial-gradient(120% 80% at 70% 10%, #3ED3BF, #17675d 55%, #0f1f1d); }
+.flow-d { background: radial-gradient(120% 80% at 30% 10%, #7B83A8, #2E3350 55%, #141623); }
+.flow-art {
+  position: absolute; z-index: 0; top: 18%; left: 50%; transform: translateX(-50%);
+  width: 46%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 28%;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+}
+.hud .flow-art svg { width: 44% !important; height: 44% !important; stroke-width: 1.6; }
+.flow-text { position: relative; z-index: 1; display: grid; gap: 8px; }
+.flow-text h3 { margin: 0; font: 600 1.12rem/1.25 var(--f-display); letter-spacing: -0.01em; color: #fff; }
+.flow-text p { margin: 0; font: 400 .9rem/1.5 var(--f-body); color: #D2D3DA; }
+.flow-soon { justify-self: start; padding: 4px 9px; border-radius: 99px; font: 600 .66rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: #171923; background: rgba(255, 241, 232, .85); }
+
 /* Features */
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .feature-grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -478,6 +550,10 @@ body:has(.hud) { background: #0B0C11; }
 
 
   .hud-section { padding: 64px 0; }
+  .flow { padding: 80px 0 56px; }
+  .flow-head h2 { font-size: clamp(1.8rem, 8.6vw, 2.4rem); }
+  .flow-head h2 br { display: none; }
+  .flow-track { --card: 72vw; }
   .statement { padding: 88px 0; }
   .statement-inner { gap: 28px; }
   .statement h2 { font-size: clamp(1.8rem, 8.4vw, 2.4rem); }

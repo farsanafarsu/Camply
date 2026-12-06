@@ -125,24 +125,54 @@
     </div>
   </section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="hud-section" id="features">
-    <div class="hud-container">
-      <header class="sec-head">
-        <span class="sec-index">01 <i></i> Features</span>
-        <h2>Everything your agency needs to run <span class="hl">paid ads</span></h2>
-        <p>Stop switching between ad managers and spreadsheets. Camply puts every client, account and result in one workspace.</p>
-      </header>
-      <div class="feature-grid">
-        <article class="hud-card" data-reveal><span class="f-icon"><i data-lucide="layers"></i></span><h3>Multi-platform management</h3><p>Meta, Google, TikTok and ChatGPT Ads side by side, each keeping its own campaign structure.</p></article>
-        <article class="hud-card" data-reveal><span class="f-icon"><i data-lucide="layout-dashboard"></i></span><h3>Unified dashboard</h3><p>Spend, leads, cost per lead and ROAS across every client, compared with the previous period.</p></article>
-        <article class="hud-card" data-reveal><span class="f-icon"><i data-lucide="megaphone"></i></span><h3>Campaign control</h3><p>Pause and resume campaigns where the platform allows, with every change in the audit log.</p></article>
-        <article class="hud-card" data-reveal><span class="f-icon"><i data-lucide="chart-column"></i></span><h3>Reports and insights</h3><p>Cross-channel reports with clear metric definitions, ready to export for clients.</p></article>
-        <article class="hud-card" data-reveal><span class="f-icon"><i data-lucide="indian-rupee"></i></span><h3>Budget and wallet</h3><p>Client ledgers, monthly budget pacing and GST invoices, kept separate from platform spend.</p></article>
-        <article class="hud-card" data-reveal><span class="f-icon"><i data-lucide="users"></i></span><h3>Team and client access</h3><p>Give each person the right role and only the clients they work on.</p></article>
-        <article class="hud-card is-soon" data-reveal><span class="f-icon"><i data-lucide="image"></i></span><h3>Creative hub <span class="soon">Coming soon</span></h3><p>One library for images, videos and copy, with client approvals.</p></article>
-        <article class="hud-card is-soon" data-reveal><span class="f-icon"><i data-lucide="inbox"></i></span><h3>Lead inbox <span class="soon">Coming soon</span></h3><p>Leads from every platform in one pipeline, from new to won.</p></article>
-        <article class="hud-card is-soon" data-reveal><span class="f-icon"><i data-lucide="sparkles"></i></span><h3>AI Copilot <span class="soon">Coming soon</span></h3><p>Ask questions about your campaigns in plain English and get suggested next steps.</p></article>
+  <!-- ============ FEATURES ============
+       Centred heading and pill button over a cloudy glow, then the features as tall
+       cards on a curved, swipeable row (cover flow). hud.js bends the row as it scrolls. -->
+  <section class="flow" id="features" aria-labelledby="features-title">
+    <div class="flow-clouds" aria-hidden="true"></div>
+    <header class="flow-head hud-container">
+      <h2 id="features-title">Every platform, <span>one workspace</span> <br>Get your Mondays back</h2>
+      <p>Stop switching between ad managers and spreadsheets. Camply puts every client, account and result in one place, so your team spends its time on the ads.</p>
+      <a class="flow-cta" href="https://camply-tcee.onrender.com/accounts/signup/">Start your free workspace</a>
+    </header>
+    <div class="flow-stage">
+      <div class="flow-track" data-flow tabindex="0" aria-label="Features (scroll sideways for more)">
+        <article class="flow-card flow-a">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="layers"></i></span>
+          <div class="flow-text"><h3>Multi-platform management</h3><p>Meta, Google, TikTok and ChatGPT Ads side by side, each keeping its own campaign structure.</p></div>
+        </article>
+        <article class="flow-card flow-b">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="layout-dashboard"></i></span>
+          <div class="flow-text"><h3>Unified dashboard</h3><p>Spend, leads, cost per lead and ROAS across every client, compared with the previous period.</p></div>
+        </article>
+        <article class="flow-card flow-c">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="megaphone"></i></span>
+          <div class="flow-text"><h3>Campaign control</h3><p>Pause and resume campaigns where the platform allows, with every change in the audit log.</p></div>
+        </article>
+        <article class="flow-card flow-d">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="chart-column"></i></span>
+          <div class="flow-text"><h3>Reports and insights</h3><p>Cross-channel reports with clear metric definitions, ready to export for clients.</p></div>
+        </article>
+        <article class="flow-card flow-a">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="indian-rupee"></i></span>
+          <div class="flow-text"><h3>Budget and wallet</h3><p>Client ledgers, monthly budget pacing and GST invoices, kept separate from platform spend.</p></div>
+        </article>
+        <article class="flow-card flow-b">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="users"></i></span>
+          <div class="flow-text"><h3>Team and client access</h3><p>Give each person the right role and only the clients they work on.</p></div>
+        </article>
+        <article class="flow-card flow-c">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="image"></i></span>
+          <div class="flow-text"><span class="flow-soon">Coming soon</span><h3>Creative hub</h3><p>One library for images, videos and copy, with client approvals.</p></div>
+        </article>
+        <article class="flow-card flow-d">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="inbox"></i></span>
+          <div class="flow-text"><span class="flow-soon">Coming soon</span><h3>Lead inbox</h3><p>Leads from every platform in one pipeline, from new to won.</p></div>
+        </article>
+        <article class="flow-card flow-a">
+          <span class="flow-art" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+          <div class="flow-text"><span class="flow-soon">Coming soon</span><h3>AI Copilot</h3><p>Ask questions about your campaigns in plain English and get suggested next steps.</p></div>
+        </article>
       </div>
     </div>
   </section>

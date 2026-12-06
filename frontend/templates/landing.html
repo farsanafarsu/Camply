@@ -115,7 +115,7 @@ landing_classic.html. Behaviour lives in static/js/hud.js.
 
   <!-- ============ FEATURES ============
        Centred heading and pill button over a cloudy glow, then the features as tall
-       cards on a curved, swipeable row (cover flow). hud.js bends the row as it scrolls. -->
+       cards set edge to edge on a curved rim that turns as you drag or swipe (hud.js). -->
   <section class="flow" id="features" aria-labelledby="features-title">
     <div class="flow-clouds" aria-hidden="true"></div>
     <header class="flow-head hud-container">
@@ -123,8 +123,8 @@ landing_classic.html. Behaviour lives in static/js/hud.js.
       <p>Stop switching between ad managers and spreadsheets. Camply puts every client, account and result in one place, so your team spends its time on the ads.</p>
       <a class="flow-cta" href="{% url 'account_signup' %}">Start your free workspace</a>
     </header>
-    <div class="flow-stage">
-      <div class="flow-track" data-flow tabindex="0" aria-label="Features (scroll sideways for more)">
+    <div class="flow-stage" data-flow tabindex="0" role="region" aria-roledescription="carousel" aria-label="Features: drag, swipe or use the arrow keys">
+      <div class="flow-ring">
         <article class="flow-card flow-a">
           <span class="flow-art" aria-hidden="true"><i data-lucide="layers"></i></span>
           <div class="flow-text"><h3>Multi-platform management</h3><p>Meta, Google, TikTok and ChatGPT Ads side by side, each keeping its own campaign structure.</p></div>

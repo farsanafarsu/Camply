@@ -2,7 +2,7 @@
  * - Nav: mobile menu, solid background once scrolled.
  * - Hero: an animated wave of glowing orange dots on a canvas.
  * - "One screen" section: an orange bar travels down the rows as you scroll.
- * - Features: a curved, swipeable row of cards (cover flow).
+ * - Features: cards on a curved rim that turns as you drag or swipe.
  * - Cards fade up as they scroll into view.
  * - GST demo: switching the client's state swaps CGST + SGST for IGST.
  * - Live Indian Standard Time clock.
@@ -173,36 +173,110 @@
     setRank();
   }
 
-  // Features cover flow: each card leans by its distance from the centre of the row,
-  // so the row curves like a carousel. Starts on the middle card.
+  // Features rim: the cards sit edge to edge on a curved rim (a slice of a cylinder seen
+  // from inside, so the outer cards turn in toward you). Dragging, sideways swipes and
+  // the arrow keys turn the rim; on release it glides and snaps to the nearest card.
   var flow = root.querySelector("[data-flow]");
   if (flow) {
-    var cards = Array.prototype.slice.call(flow.children);
-    var flowTick = false;
-    var bend = function () {
-      flowTick = false;
-      var box = flow.getBoundingClientRect();
-      var mid = box.left + box.width / 2;
-      cards.forEach(function (card) {
-        var r = card.getBoundingClientRect();
-        var d = (r.left + r.width / 2 - mid) / (r.width + 20);
-        d = Math.max(-3.2, Math.min(3.2, d));
-        card.style.setProperty("--d", d.toFixed(3));
+    var cards = Array.prototype.slice.call(flow.querySelectorAll(".flow-card"));
+    var lastCard = cards.length - 1;
+    var pos = Math.floor(cards.length / 2);   // which card is in the centre (fractional while moving)
+    var stepDeg = 16, radius = 1000, cardPx = 300, anim = 0;
+    var measure = function () {
+      cardPx = cards[0].offsetWidth;
+      var gap = 12;
+      stepDeg = window.innerWidth < 700 ? 30 : 17;
+      radius = (cardPx + gap) / (2 * Math.sin((stepDeg * Math.PI / 180) / 2));   // chord = card + gap
+    };
+    var render = function () {
+      cards.forEach(function (card, i) {
+        var a = (i - pos) * stepDeg;                          // angle from the centre
+        var abs = Math.abs(a);
+        card.style.transform =
+          "translateY(" + (abs * abs * 0.035).toFixed(1) + "px) " +        // outer cards sit a little lower
+          "translateZ(" + (radius - abs * 2.2).toFixed(1) + "px) rotateY(" + (-a).toFixed(2) + "deg) translateZ(" + (-radius).toFixed(1) + "px)";
+        card.style.opacity = abs > 80 ? 0 : abs > 55 ? ((80 - abs) / 25).toFixed(2) : 1;
+        card.style.zIndex = String(100 - Math.round(abs));
+        card.classList.toggle("is-centre", Math.round(pos) === i);
       });
     };
-    var onFlow = function () { if (!flowTick) { flowTick = true; requestAnimationFrame(bend); } };
-    flow.addEventListener("scroll", onFlow, { passive: true });
-    window.addEventListener("resize", onFlow);
-    var middle = cards[Math.floor(cards.length / 2)];
-    if (middle) flow.scrollLeft = middle.offsetLeft - (flow.clientWidth - middle.offsetWidth) / 2;
-    bend();
-    // Arrow keys move one card at a time when the row has focus
-    flow.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      var step = cards[0].offsetWidth + 20;
-      flow.scrollBy({ left: e.key === "ArrowRight" ? step : -step, behavior: reduce ? "auto" : "smooth" });
+    var glideTo = function (target) {
+      target = Math.max(0, Math.min(lastCard, Math.round(target)));
+      cancelAnimationFrame(anim);
+      if (reduce) { pos = target; render(); return; }
+      var from = pos, start = performance.now(), dur = 520;
+      var tick = function () {
+        var k = Math.max(0, Math.min(1, (performance.now() - start) / dur));
+        var e = 1 - Math.pow(1 - k, 3);                       // ease out
+        pos = from + (target - from) * e;
+        render();
+        if (k < 1) anim = requestAnimationFrame(tick);
+      };
+      anim = requestAnimationFrame(tick);
+    };
+    var rubber = function (p) {                               // resist past the first and lastCard card
+      if (p < 0) return p * 0.3;
+      if (p > lastCard) return lastCard + (p - lastCard) * 0.3;
+      return p;
+    };
+
+    // Drag with mouse, pen or finger
+    var dragging = false, startX = 0, startPos = 0, lastX = 0, lastT = 0, vel = 0, moved = false;
+    flow.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; moved = false;
+      startX = lastX = e.clientX; lastT = performance.now(); vel = 0;
+      startPos = pos;
+      cancelAnimationFrame(anim);
     });
+    flow.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        flow.classList.add("is-dragging");
+        try { flow.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!moved) return;
+      var now = performance.now();
+      vel = (e.clientX - lastX) / Math.max(1, now - lastT);   // px per ms
+      lastX = e.clientX; lastT = now;
+      pos = rubber(startPos - dx / (cardPx + 12));
+      render();
+    });
+    var endDrag = function () {
+      if (!dragging) return;
+      dragging = false;
+      flow.classList.remove("is-dragging");
+      if (moved) glideTo(pos - vel * 160 / (cardPx + 12));      // a quick flick carries a card or two further
+    };
+    flow.addEventListener("pointerup", endDrag);
+    flow.addEventListener("pointercancel", endDrag);
+    flow.addEventListener("lostpointercapture", endDrag);
+
+    // Sideways trackpad swipes / shift+wheel
+    var wheelTimer;
+    flow.addEventListener("wheel", function (e) {
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      cancelAnimationFrame(anim);
+      pos = rubber(pos + dx / (cardPx + 12));
+      render();
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () { glideTo(pos); }, 120);
+    }, { passive: false });
+
+    // Keyboard
+    flow.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); glideTo(Math.round(pos) + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); glideTo(Math.round(pos) - 1); }
+    });
+
+    window.addEventListener("resize", function () { measure(); render(); });
+    measure();
+    render();
+    flow.classList.add("is-ready");
   }
 
   // Reveal on scroll

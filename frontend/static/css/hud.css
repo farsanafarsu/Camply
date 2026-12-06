@@ -202,7 +202,7 @@ body:has(.hud) { background: #0B0C11; }
  * .rank is tall and .rank-sticky stays pinned while it scrolls past. hud.js sets on each
  * row --in (bar sweeping in from the left) and --out (sweeping off to the right), and --p
  * on .rank for the headline. Defaults show the end state: the bar resting on Camply. */
-.rank { --p: 1; position: relative; height: 320vh; border-bottom: 1px solid var(--h-line); }
+.rank { --p: 1; position: relative; height: 320vh; }
 .rank-sticky { position: sticky; top: 0; min-height: 100vh; display: grid; align-items: center; padding: 96px 0 48px; }
 .rank-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
 .rank-copy { display: grid; gap: 22px; }
@@ -239,7 +239,6 @@ body:has(.hud) { background: #0B0C11; }
 
 /* ---------- Sections ---------- */
 .hud-section { position: relative; padding: clamp(80px, 12vw, 140px) 0; }
-.hud-section-alt { background: linear-gradient(180deg, var(--h-bg-2), var(--h-bg)); border-block: 1px solid var(--h-line); }
 .sec-head { display: grid; gap: 18px; max-width: 760px; margin: 0 auto 56px; text-align: center; justify-items: center; }
 .sec-head-left { text-align: left; justify-items: start; margin: 0; }
 .sec-head h2 {
@@ -416,14 +415,14 @@ body:has(.hud) { background: #0B0C11; }
 
 /* Integrations: copy on the left, a 2x2 grid of square glass tiles on the right. One tile
    is solid orange; on hover or keyboard focus the orange moves to the tile you're on. */
-.intg { position: relative; overflow: hidden; padding: clamp(90px, 12vw, 150px) 0; background: #0D0E14; isolation: isolate; }
+.intg { position: relative; overflow: hidden; padding: clamp(90px, 12vw, 150px) 0; background: var(--h-bg); isolation: isolate; }
 .intg-bg {
   position: absolute; inset: 0; z-index: -1;
   background:
     radial-gradient(60% 70% at 18% 80%, rgba(255, 107, 53, .22), transparent 70%),
     radial-gradient(45% 60% at 85% 15%, rgba(34, 184, 165, .16), transparent 70%),
     radial-gradient(40% 50% at 60% 60%, rgba(255, 159, 67, .10), transparent 70%),
-    linear-gradient(180deg, #12131B, #0B0C11);
+    radial-gradient(70% 60% at 50% 50%, #12131B, var(--h-bg));
 }
 .intg-bg::after {   /* faint grid, fading out toward the edges */
   content: ""; position: absolute; inset: 0;
@@ -568,7 +567,7 @@ body:has(.hud) { background: #0B0C11; }
 
 /* India: copy on the left; on the right a wallet panel sits behind and the tax invoice
    overlaps it in front, with the state switch floating on the invoice's corner. */
-.bharat { position: relative; overflow: hidden; padding: clamp(90px, 12vw, 150px) 0; background: linear-gradient(180deg, var(--h-bg-2), var(--h-bg)); border-block: 1px solid var(--h-line); }
+.bharat { position: relative; overflow: hidden; padding: clamp(90px, 12vw, 150px) 0; background: radial-gradient(70% 60% at 50% 50%, var(--h-bg-2), var(--h-bg)); }
 .bharat-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
 .bharat-eyebrow { display: inline-flex; align-items: center; gap: 12px; font: italic 400 1.12rem/1 var(--f-body); color: var(--h-orange); }
 .bharat-eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
@@ -647,7 +646,7 @@ body:has(.hud) { background: #0B0C11; }
 .corner.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
 
 /* Footer */
-.hud-footer { position: relative; overflow: hidden; border-top: 1px solid var(--h-line); padding-top: 64px; background: var(--h-bg-2); }
+.hud-footer { position: relative; overflow: hidden; padding-top: 64px; background: linear-gradient(180deg, var(--h-bg), var(--h-bg-2) 160px); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
 .footer-brand p { color: var(--h-muted); line-height: 1.6; max-width: 40ch; margin: 16px 0 0; font-size: .94rem; }
 .hud-footer nav { display: grid; gap: 12px; align-content: start; }

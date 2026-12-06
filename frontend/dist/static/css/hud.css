@@ -301,7 +301,7 @@ body:has(.hud) { background: #0B0C11; }
 .flow-stage {   /* drag surface; cards are placed on a curved rim by hud.js */
   --card: clamp(230px, 20vw, 290px);
   position: relative; margin-top: clamp(48px, 6vw, 80px); height: calc(var(--card) * 1.37 + 70px);
-  perspective: 1500px; perspective-origin: 50% 30%;
+  perspective: 1200px; perspective-origin: 50% 12%;
   touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
 }
 .flow-stage.is-dragging { cursor: grabbing; }

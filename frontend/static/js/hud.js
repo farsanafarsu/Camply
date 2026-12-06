@@ -181,22 +181,20 @@
     var cards = Array.prototype.slice.call(flow.querySelectorAll(".flow-card"));
     var lastCard = cards.length - 1;
     var pos = Math.floor(cards.length / 2);   // which card is in the centre (fractional while moving)
-    var stepDeg = 16, radius = 1000, cardPx = 300, anim = 0;
-    var measure = function () {
-      cardPx = cards[0].offsetWidth;
-      var gap = 12;
-      stepDeg = window.innerWidth < 700 ? 30 : 17;
-      radius = (cardPx + gap) / (2 * Math.sin((stepDeg * Math.PI / 180) / 2));   // chord = card + gap
-    };
+    var cardPx = 300, anim = 0;
+    var measure = function () { cardPx = cards[0].offsetWidth; };
+    // Convex arc: the centre card is in front; each card out from it sits further back,
+    // further out and turned away, with a clear gap between neighbours.
     var render = function () {
       cards.forEach(function (card, i) {
-        var a = (i - pos) * stepDeg;                          // angle from the centre
-        var abs = Math.abs(a);
-        card.style.transform =
-          "translateY(" + (abs * abs * 0.035).toFixed(1) + "px) " +        // outer cards sit a little lower
-          "translateZ(" + (radius - abs * 2.2).toFixed(1) + "px) rotateY(" + (-a).toFixed(2) + "deg) translateZ(" + (-radius).toFixed(1) + "px)";
-        card.style.opacity = abs > 80 ? 0 : abs > 55 ? ((80 - abs) / 25).toFixed(2) : 1;
-        card.style.zIndex = String(100 - Math.round(abs));
+        var d = i - pos;                                      // distance from the centre, in cards
+        var ad = Math.abs(d), sign = d < 0 ? -1 : 1;
+        var x = sign * (1.03 * ad + 0.14 * ad * ad) * cardPx;
+        var z = -(0.72 * ad + 0.28 * ad * ad) * cardPx;
+        var rot = sign * Math.min(ad * 14, 34);
+        card.style.transform = "translateX(" + x.toFixed(1) + "px) translateZ(" + z.toFixed(1) + "px) rotateY(" + rot.toFixed(2) + "deg)";
+        card.style.opacity = ad > 2.9 ? 0 : ad > 2.3 ? ((2.9 - ad) / 0.6).toFixed(2) : 1;
+        card.style.zIndex = String(100 - Math.round(ad * 10));
         card.classList.toggle("is-centre", Math.round(pos) === i);
       });
     };

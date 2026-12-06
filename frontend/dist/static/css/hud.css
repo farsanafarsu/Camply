@@ -272,8 +272,7 @@ body:has(.hud) { background: #0B0C11; }
   background:
     radial-gradient(30% 24% at 28% 30%, rgba(255, 159, 67, .16), transparent 70%),
     radial-gradient(34% 26% at 72% 26%, rgba(255, 107, 53, .14), transparent 70%),
-    radial-gradient(40% 30% at 50% 48%, rgba(255, 241, 232, .08), transparent 70%),
-    radial-gradient(60% 40% at 50% 100%, rgba(255, 107, 53, .18), transparent 70%);
+    radial-gradient(40% 30% at 50% 48%, rgba(255, 241, 232, .08), transparent 70%);
   filter: blur(8px);
 }
 .flow-clouds::after {
@@ -358,7 +357,7 @@ body:has(.hud) { background: #0B0C11; }
 /* How it works: pinned timeline. A blurred word sits behind the section and a lens moves
    across it as you scroll, showing the word sharp inside it; a thin line runs from the
    lens to the active step's dot. The dots, line and counter follow the scroll. */
-.howto { position: relative; height: 360vh; background: linear-gradient(180deg, var(--h-bg-2), var(--h-bg)); border-block: 1px solid var(--h-line); }
+.howto { position: relative; height: 360vh; background: var(--h-bg); }
 .howto-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .howto-inner { position: relative; height: 100%; display: flex; flex-direction: column; padding: clamp(84px, 13vh, 140px) 0 clamp(44px, 9vh, 96px); }
 .howto-head { position: relative; z-index: 3; max-width: 860px; }

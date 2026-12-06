@@ -1,4 +1,4 @@
-"""Create the PRception Media demo workspace with sandbox ad data.
+"""Create the Lakeside Media demo workspace with sandbox ad data.
 
     python manage.py seed_demo
 
@@ -53,16 +53,16 @@ CLIENTS = [
 ]
 
 USERS = [
-    ("farsana@prception.test", "Farsana", "N", Role.OWNER, None),
-    ("arjun@prception.test", "Arjun", "Menon", Role.CAMPAIGN_MANAGER, ["Kovalam Bay Resorts", "Techno Skills Academy"]),
-    ("diya@prception.test", "Diya", "Thomas", Role.ANALYST, ["Lumen Dental Care", "Malabar Spice Co."]),
-    ("accounts@prception.test", "Rahul", "Nair", Role.FINANCE, None),
+    ("farsana@lakeside.test", "Farsana", "N", Role.OWNER, None),
+    ("arjun@lakeside.test", "Arjun", "Menon", Role.CAMPAIGN_MANAGER, ["Kovalam Bay Resorts", "Techno Skills Academy"]),
+    ("diya@lakeside.test", "Diya", "Thomas", Role.ANALYST, ["Lumen Dental Care", "Malabar Spice Co."]),
+    ("accounts@lakeside.test", "Rahul", "Nair", Role.FINANCE, None),
     ("marketing@kovalambay.test", "Anita", "Varghese", Role.CLIENT, ["Kovalam Bay Resorts"]),
 ]
 
 
 class Command(BaseCommand):
-    help = "Create the PRception Media demo organization with clients, ad accounts and sandbox results."
+    help = "Create the Lakeside Media demo organization with clients, ad accounts and sandbox results."
 
     def add_arguments(self, parser):
         parser.add_argument("--days", type=int, default=120, help="Days of sandbox history to generate.")
@@ -71,12 +71,12 @@ class Command(BaseCommand):
         password = os.environ.get("CAMPLY_DEMO_PASSWORD")
         if not password:
             raise CommandError("Set CAMPLY_DEMO_PASSWORD in .env before seeding demo users.")
-        if Organization.objects.filter(slug="prception-media").exists():
+        if Organization.objects.filter(slug="lakeside-media").exists():
             raise CommandError("The demo organization already exists. Drop the database to re-seed.")
 
         org = Organization.objects.create(
-            name="PRception Media", slug="prception-media", legal_name="PRception Media",
-            state="Kerala", city="Thiruvananthapuram", billing_email="accounts@prception.test",
+            name="Lakeside Media", slug="lakeside-media", legal_name="Lakeside Media",
+            state="Kerala", city="Thiruvananthapuram", billing_email="accounts@lakeside.test",
         )
         clients = {}
         for spec in CLIENTS:

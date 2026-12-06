@@ -1,7 +1,7 @@
 # Camply
 
 Every campaign. One platform. Camply lets advertising agencies manage Meta Ads, Google Ads, TikTok Ads and
-ChatGPT Ads for many clients from one dashboard. First customer: PRception Media, Thiruvananthapuram.
+ChatGPT Ads for many clients from one dashboard.
 
 **Stack:** Python 3.13 · Django 5.2 (LTS) · MongoDB 8 via the official `django-mongodb-backend` · plain HTML, CSS
 and JavaScript (Django templates, no build step) · django-allauth (email + password, Google, Microsoft, two-step
@@ -54,13 +54,13 @@ Then, in another terminal:
 
 ```powershell
 .venv\Scripts\python backend\manage.py migrate
-.venv\Scripts\python backend\manage.py seed_demo      # PRception Media demo workspace
+.venv\Scripts\python backend\manage.py seed_demo      # Lakeside Media demo workspace
 .venv\Scripts\python backend\manage.py runserver
 ```
 
-Open http://127.0.0.1:8000 and sign in as `farsana@prception.test` (Owner) with the `CAMPLY_DEMO_PASSWORD`
+Open http://127.0.0.1:8000 and sign in as `farsana@lakeside.test` (Owner) with the `CAMPLY_DEMO_PASSWORD`
 from `.env`. Other demo users: `arjun@` (Campaign manager), `diya@` (Analyst), `accounts@` (Finance), all
-`@prception.test`, and `marketing@kovalambay.test` (Client).
+`@lakeside.test`, and `marketing@kovalambay.test` (Client).
 
 Run the tests (MongoDB must be running): `cd backend` then `..\.venv\Scripts\python -m pytest`
 

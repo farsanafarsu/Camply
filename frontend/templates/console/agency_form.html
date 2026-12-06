@@ -2,7 +2,7 @@
 {% block title %}Add agency{% endblock %}
 {% block content %}
 <p class="small"><a href="{% url 'console:agencies' %}">← All agencies</a></p>
-<div class="page-head"><div><h1>Add an agency</h1><p>An agency is an organization using Camply, such as PRception Media. Its clients, ad accounts, campaigns, reports, wallet and team all live inside it.</p></div></div>
+<div class="page-head"><div><h1>Add an agency</h1><p>An agency is an organization using Camply, such as Lakeside Media. Its clients, ad accounts, campaigns, reports, wallet and team all live inside it.</p></div></div>
 <div class="card card-pad" style="max-width:640px">
   <form method="post">{% csrf_token %}
     {% include "partials/form_fields.html" with form=form %}

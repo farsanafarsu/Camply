@@ -206,24 +206,21 @@
   </section>
 
   <!-- ============ PLATFORMS ============ -->
-  <section class="hud-section" id="platforms">
-    <div class="hud-container split">
-      <header class="sec-head sec-head-left">
-        <span class="sec-index">03 <i></i> Integrations</span>
-        <h2>Built around the platforms <span class="hl">your clients use</span></h2>
+  <section class="intg" id="platforms">
+    <div class="intg-bg" aria-hidden="true"></div>
+    <div class="hud-container intg-inner">
+      <header class="intg-copy">
+        <span class="intg-eyebrow">Integrations</span>
+        <h2>Built around the platforms your <span>clients use</span></h2>
         <p>Camply shows what each platform can and can't do through its API, so your team never wonders why a button is missing. Accounts that can't connect yet can still be reported manually.</p>
-        <a class="hud-btn hud-btn-ghost" href="https://camply-tcee.onrender.com/accounts/signup/">Start with your accounts <i data-lucide="arrow-right"></i></a>
+        <a class="intg-btn" href="https://camply-tcee.onrender.com/accounts/signup/">Start with your accounts</a>
       </header>
-      <div class="platform-grid">
-        <div class="hud-card platform-card" data-reveal><span class="platform"><span class="platform-dot platform-meta" aria-hidden="true">M</span>Meta Ads</span>
-<p>Facebook and Instagram campaigns, ad sets, ads and results.</p><span class="status">Connected</span></div>
-        <div class="hud-card platform-card" data-reveal><span class="platform"><span class="platform-dot platform-google" aria-hidden="true">G</span>Google Ads</span>
-<p>Search, Performance Max and YouTube campaigns.</p><span class="status">Connected</span></div>
-        <div class="hud-card platform-card" data-reveal><span class="platform"><span class="platform-dot platform-tiktok" aria-hidden="true">T</span>TikTok Ads</span>
-<p>Advertiser accounts, ad groups and creative results.</p><span class="status">Connected</span></div>
-        <div class="hud-card platform-card" data-reveal><span class="platform"><span class="platform-dot platform-openai" aria-hidden="true">AI</span>ChatGPT Ads</span>
-<p>Campaigns on OpenAI Ads, where API access is available.</p><span class="status is-limited">Where available</span></div>
-      </div>
+      <ul class="intg-grid">
+        <li class="intg-tile is-on"><i data-lucide="infinity"></i><h3>Meta Ads</h3><p>Facebook and Instagram campaigns, ad sets and ads</p><span class="intg-status">Connected</span></li>
+        <li class="intg-tile"><i data-lucide="search"></i><h3>Google Ads</h3><p>Search, Performance Max and YouTube campaigns</p><span class="intg-status">Connected</span></li>
+        <li class="intg-tile"><i data-lucide="music-2"></i><h3>TikTok Ads</h3><p>Advertiser accounts, ad groups and creative results</p><span class="intg-status">Connected</span></li>
+        <li class="intg-tile"><i data-lucide="sparkles"></i><h3>ChatGPT Ads</h3><p>Campaigns on OpenAI Ads, where API access is available</p><span class="intg-status is-limited">Where available</span></li>
+      </ul>
     </div>
   </section>
 

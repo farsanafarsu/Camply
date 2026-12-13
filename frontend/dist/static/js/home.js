@@ -2,7 +2,7 @@
  * - Hero: a ribbon of orange dots on a canvas, kept below the text.
  * - Opening scene: while pinned, scrolling scatters the tabs, drops in the client's
  *   message, then gathers everything into one dashboard.
- * - Turning point: words darken as they scroll up the screen.
+ * - Turning point: words light up as they scroll up the screen.
  * - The week: the day rail fills as you read; each panel plays once when it appears.
  * - Friday: switching the client's state swaps CGST + SGST for IGST.
  * Without JavaScript, or with reduced motion, the page reads as a normal static page.
@@ -132,14 +132,14 @@
     H = canvas.height = Math.max(1, Math.round(r.height * dpr));
   };
   var draw = function (t) {
-    var buckets = [], i, step = 9 * dpr, rows = 26;
+    var buckets = [], i, step = 9 * dpr, rows = 34;
     for (i = 0; i < LEVELS; i++) buckets.push([]);
     ctx.clearRect(0, 0, W, H);
     for (var x = -step; x < W + step; x += step) {
       var u = x / W;
       var base = H * (0.82 + 0.06 * Math.sin(u * 5.2 + t * 0.35) - 0.04 * Math.cos(u * 2.4 - t * 0.2));
       var twist = Math.cos(u * 3.8 - t * 0.4);
-      var half = H * 0.14 * (0.35 + 0.65 * Math.abs(twist));
+      var half = H * 0.2 * (0.35 + 0.65 * Math.abs(twist));
       for (var s = -rows; s <= rows; s++) {
         var v = s / rows;
         var y = base + v * half * (twist < 0 ? -1 : 1) + Math.sin(u * 9 + v * 3 + t * 0.6) * H * 0.008;
@@ -149,7 +149,7 @@
     }
     buckets.forEach(function (b, l) {
       var k = l / (LEVELS - 1);
-      ctx.fillStyle = "rgba(255," + Math.round(150 - k * 43) + "," + Math.round(80 - k * 27) + "," + (0.12 + k * 0.88).toFixed(2) + ")";
+      ctx.fillStyle = "rgba(255," + Math.round(80 + k * 62) + "," + Math.round(25 + k * 55) + "," + (0.16 + k * 0.84).toFixed(2) + ")";
       ctx.beginPath();
       for (var j = 0; j < b.length; j += 3) { ctx.moveTo(b[j] + b[j + 2], b[j + 1]); ctx.arc(b[j], b[j + 1], b[j + 2], 0, 6.283); }
       ctx.fill();

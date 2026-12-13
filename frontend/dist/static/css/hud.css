@@ -1,5 +1,5 @@
 /* Camply home page, "HUD" edition.
- * A dark heads-up-display look built on the Camply palette, set in DM Sans throughout
+ * A dark heads-up-display look built on the Camply palette, set in Overused Grotesk throughout
  * (docs/Camply_Color_Palette_Guide.pdf): midnight structure, orange for the main
  * action, amber highlights, teal only for positive signals, peach for soft text.
  * Uses its own fixed dark colours so the page looks the same in light or dark mode.
@@ -20,9 +20,9 @@
   --h-peach: #FFF1E8;
   --h-teal: #22B8A5;
   --h-teal-text: #3ED3BF;
-  --f-display: "DM Sans", system-ui, sans-serif;   /* one font across the site */
-  --f-mono: "DM Sans", system-ui, sans-serif;
-  --f-body: "DM Sans", system-ui, sans-serif;
+  --f-display: "Overused Grotesk", system-ui, sans-serif;   /* one font across the site */
+  --f-mono: "Overused Grotesk", system-ui, sans-serif;
+  --f-body: "Overused Grotesk", system-ui, sans-serif;
   --notch: 14px;
 
   background: var(--h-bg);

@@ -9,389 +9,314 @@
     // Apply the saved theme before first paint to avoid a flash.
     try { var t = localStorage.getItem("camply-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/static/fonts/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/static/img/camply-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/camply.css">
   
-<link rel="stylesheet" href="/static/css/hud.css">
+<link rel="stylesheet" href="/static/css/home.css">
 
 </head>
 <body>
   
 
-<div class="hud" id="top">
+<div class="site" id="top">
 
-<header class="hud-nav" data-hud-nav>
-  <a class="hud-logo" href="/" aria-label="Camply home">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
-
-    <span class="hud-logo-word">CAMPLY</span>
-  </a>
-  <nav class="hud-links" aria-label="Main">
-    <a href="#change">Why Camply</a>
-    <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#platforms">Integrations</a>
-    <a href="#india">For agencies</a>
-  </nav>
-  <div class="hud-actions">
-    <a class="hud-login" href="https://camply-tcee.onrender.com/accounts/login/">Log in</a>
-    <a class="hud-pill" href="https://camply-tcee.onrender.com/accounts/signup/">Get started <i data-lucide="arrow-up-right"></i></a>
-    <button class="hud-menu" type="button" data-hud-menu aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span><span></span>
-    </button>
+<header class="topnav" data-nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Camply home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
+Camply</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#change">Why Camply</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#security">Security</a>
+      <a class="nav-only-mobile" href="https://camply-tcee.onrender.com/accounts/login/">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://camply-tcee.onrender.com/accounts/login/">Log in</a>
+      <a class="btn-s btn-s-sm" href="https://camply-tcee.onrender.com/accounts/signup/">Get started</a>
+      <button class="nav-menu" type="button" data-menu aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </div>
-  <nav class="hud-mobile" aria-label="Mobile">
-    <a href="#change">Why Camply</a>
-    <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#platforms">Integrations</a>
-    <a href="#india">For agencies</a>
-    <a href="https://camply-tcee.onrender.com/accounts/login/">Log in</a>
-    <a class="is-cta" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free</a>
-  </nav>
 </header>
 
 <main>
 
-  <!-- ============ HERO ============ -->
-  <!-- Centred copy over a glowing orange wave of dots (drawn on the canvas by hud.js). -->
-  <section class="wave-hero" aria-labelledby="hero-title">
-    <canvas class="wave-canvas" data-wave aria-hidden="true"></canvas>
-    <div class="wave-shade" aria-hidden="true"></div>
-
-    <div class="wave-copy">
-      <span class="wave-badge">For agencies running Meta, Google, TikTok &amp; ChatGPT Ads</span>
-      <h1 class="wave-title" id="hero-title">Every campaign, one platform: run every client&rsquo;s ads from a single dashboard.</h1>
-      <p class="wave-lede">Live results, budgets, GST invoices, approvals and leads for every client, together in one calm, clear workspace.</p>
-      <a class="wave-cta" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free <i data-lucide="arrow-up-right"></i></a>
-      <dl class="wave-stats">
-        <div><dt>Ad platforms in one view</dt><dd>4</dd></div>
-        <div><dt>Dashboard for every client</dt><dd>1</dd></div>
-      </dl>
+  <!-- ============ OPENING ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero-wave" data-wave aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <h1 id="hero-title"><span class="flame">Every campaign.</span> One platform.</h1>
+      <p class="lede">Camply is the workspace for agencies that run ads for many clients. Results, budgets, approvals, leads and GST invoices, all in one place.</p>
+      <div class="actions">
+        <a class="btn-s" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free</a>
+        <a class="btn-s btn-s-line" href="#change">See a week with Camply</a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ ONE SCREEN ============
-       The card stays on screen while the section scrolls; an orange bar travels down
-       the rows (each old tab in turn) and settles on Camply. hud.js drives it. -->
-  <section class="rank" aria-labelledby="rank-title" data-rank>
-    <div class="rank-sticky">
-      <div class="hud-container rank-grid">
-        <div class="rank-copy">
-          <h2 id="rank-title"><span class="rank-hl">Four ad managers</span> and a spreadsheet, for every client, every week.</h2>
-          <p>That is how most agencies still check results: Meta, Google, TikTok and ChatGPT Ads in separate tabs, stitched together by hand. Camply puts them on one screen.</p>
+  <!-- ============ THE PROBLEM ============
+       Pinned while it scrolls: the open tabs scatter, a client message lands on top, then
+       everything gathers into one dashboard. home.js adds .is-live and sets --spread, --msg
+       and --gather. Without it the three moments read as a plain list above the dashboard. -->
+  <section class="scene" id="change" data-scene aria-label="Monday, 9:00">
+    <div class="scene-pin">
+      <div class="wrap scene-copy">
+        <div class="beat is-on" data-beat>
+          <h2><span class="flame">Monday, 9:00.</span> Five tabs are already open.</h2>
+          <p>Four ad managers, and the spreadsheet that holds them together.</p>
         </div>
-        <div class="rank-card">
-          <ol class="rank-list">
-          <li class="rank-row">
-            <span class="rank-n">1</span><span class="rank-t">Meta Ads Manager</span>
-            <span class="rank-fill" aria-hidden="true"><span class="rank-n">1</span><span class="rank-t">Meta Ads Manager</span></span>
-          </li>
-          <li class="rank-row">
-            <span class="rank-n">2</span><span class="rank-t">Google Ads</span>
-            <span class="rank-fill" aria-hidden="true"><span class="rank-n">2</span><span class="rank-t">Google Ads</span></span>
-          </li>
-          <li class="rank-row">
-            <span class="rank-n">3</span><span class="rank-t">TikTok Ads Manager</span>
-            <span class="rank-fill" aria-hidden="true"><span class="rank-n">3</span><span class="rank-t">TikTok Ads Manager</span></span>
-          </li>
-          <li class="rank-row">
-            <span class="rank-n">4</span><span class="rank-t">The spreadsheet holding it all together</span>
-            <span class="rank-fill" aria-hidden="true"><span class="rank-n">4</span><span class="rank-t">The spreadsheet holding it all together</span></span>
-          </li>
-          <li class="rank-row rank-camply">
-            <span class="rank-n">5</span><span class="rank-t">Camply: every client, every platform, one screen</span>
-            <span class="rank-fill" aria-hidden="true"><span class="rank-n">5</span><span class="rank-t">Camply: every client, every platform, one screen</span></span>
-          </li>
-          </ol>
-          <div class="rank-rule"><span>Tabs you can close</span></div>
-          <span class="rank-note">Illustration</span>
+        <div class="beat" data-beat>
+          <h2><span class="flame">9:12.</span> A client asks how last week went.</h2>
+          <p>The answer is in there somewhere. Finding it will take the rest of the morning.</p>
+        </div>
+        <div class="beat" data-beat>
+          <h2><span class="flame">Now picture</span> one screen instead.</h2>
+          <p>Every client, every platform and every rupee, already added up.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ STATEMENT ============ -->
-  <section class="statement" id="change" aria-labelledby="statement-title">
-    <div class="hud-container statement-inner">
-      <h2 id="statement-title" data-reveal>Your clients judge your work by the report you send. Make it the clearest page they read all month.</h2>
-      <div class="statement-cta" data-reveal>
-        <a class="st-btn st-btn-solid" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free</a>
-        <a class="st-btn st-btn-line" href="#how">See how it works</a>
-      </div>
-    </div>
-  </section>
+      <div class="stage" aria-hidden="true">
+        <div class="tab-card t1"><header><i style="--c:#0866FF"></i>Meta Ads Manager</header><dl><dt>Amount spent</dt><dd>₹2,31,500</dd></dl><div class="bars"><b style="--h:40%"></b><b style="--h:65%"></b><b style="--h:52%"></b><b style="--h:80%"></b><b style="--h:60%"></b></div></div>
+        <div class="tab-card t2"><header><i style="--c:#34A853"></i>Google Ads</header><dl><dt>Cost</dt><dd>₹62,200</dd></dl><div class="lines"><b></b><b></b><b></b></div></div>
+        <div class="tab-card t3"><header><i style="--c:#111"></i>TikTok Ads Manager</header><dl><dt>Total cost</dt><dd>₹41,300</dd></dl><div class="bars"><b style="--h:70%"></b><b style="--h:35%"></b><b style="--h:50%"></b><b style="--h:30%"></b><b style="--h:62%"></b></div></div>
+        <div class="tab-card t4"><header><i style="--c:#10A37F"></i>ChatGPT Ads</header><dl><dt>Spend</dt><dd>₹18,500</dd></dl><div class="lines"><b></b><b></b></div></div>
+        <div class="tab-card t5"><header><i style="--c:#22B8A5"></i>report_FINAL_v7.xlsx</header><div class="cells"><b></b><b></b><b class="bad">#REF!</b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+        <div class="note-card"><span class="face">AV</span><p><strong>Anita, Kovalam Bay Resorts</strong>How did last week go?</p></div>
 
-  <!-- ============ FEATURES ============
-       Centred heading and pill button over a cloudy glow, then the features as tall
-       cards set edge to edge on a curved rim that turns as you drag or swipe (hud.js). -->
-  <section class="flow" id="features" aria-labelledby="features-title">
-    <div class="flow-clouds" aria-hidden="true"></div>
-    <header class="flow-head hud-container">
-      <h2 id="features-title">Every platform, <span>one workspace</span> <br>Get your Mondays back</h2>
-      <p>Stop switching between ad managers and spreadsheets. Camply puts every client, account and result in one place, so your team spends its time on the ads.</p>
-      <a class="flow-cta" href="https://camply-tcee.onrender.com/accounts/signup/">Start your free workspace</a>
-    </header>
-    <div class="flow-stage" data-flow tabindex="0" role="region" aria-roledescription="carousel" aria-label="Features: drag, swipe or use the arrow keys">
-      <div class="flow-ring">
-        <article class="flow-card flow-a">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="layers"></i></span>
-          <div class="flow-text"><h3>Multi-platform management</h3><p>Meta, Google, TikTok and ChatGPT Ads side by side, each keeping its own campaign structure.</p></div>
-        </article>
-        <article class="flow-card flow-b">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="layout-dashboard"></i></span>
-          <div class="flow-text"><h3>Unified dashboard</h3><p>Spend, leads, cost per lead and ROAS across every client, compared with the previous period.</p></div>
-        </article>
-        <article class="flow-card flow-c">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="megaphone"></i></span>
-          <div class="flow-text"><h3>Campaign control</h3><p>Pause and resume campaigns where the platform allows, with every change in the audit log.</p></div>
-        </article>
-        <article class="flow-card flow-d">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="chart-column"></i></span>
-          <div class="flow-text"><h3>Reports and insights</h3><p>Cross-channel reports with clear metric definitions, ready to export for clients.</p></div>
-        </article>
-        <article class="flow-card flow-a">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="indian-rupee"></i></span>
-          <div class="flow-text"><h3>Budget and wallet</h3><p>Client ledgers, monthly budget pacing and GST invoices, kept separate from platform spend.</p></div>
-        </article>
-        <article class="flow-card flow-b">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="users"></i></span>
-          <div class="flow-text"><h3>Team and client access</h3><p>Give each person the right role and only the clients they work on.</p></div>
-        </article>
-        <article class="flow-card flow-c">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="image"></i></span>
-          <div class="flow-text"><span class="flow-soon">Coming soon</span><h3>Creative hub</h3><p>One library for images, videos and copy, with client approvals.</p></div>
-        </article>
-        <article class="flow-card flow-d">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="inbox"></i></span>
-          <div class="flow-text"><span class="flow-soon">Coming soon</span><h3>Lead inbox</h3><p>Leads from every platform in one pipeline, from new to won.</p></div>
-        </article>
-        <article class="flow-card flow-a">
-          <span class="flow-art" aria-hidden="true"><i data-lucide="sparkles"></i></span>
-          <div class="flow-text"><span class="flow-soon">Coming soon</span><h3>AI Copilot</h3><p>Ask questions about your campaigns in plain English and get suggested next steps.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="howto" id="how" data-how>
-    <div class="howto-sticky">
-      <div class="hud-container howto-inner">
-        <div class="howto-word" aria-hidden="true">
-          <span class="howto-blur">No more<br>tabs</span>
-          <span class="howto-sharp">No more<br>tabs</span>
+        <div class="dash">
+          <div class="dash-top"><span class="dash-brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
+Lakeside Media</span><span class="dash-range">Last 7 days</span></div>
+          <dl class="dash-kpis">
+            <div><dt>Spend</dt><dd>₹3,53,500</dd></div>
+            <div><dt>Leads</dt><dd>1,220</dd></div>
+            <div><dt>Cost per lead</dt><dd>₹290</dd></div>
+          </dl>
+          <div class="dash-rows">
+            <div class="dash-row is-head"><span>Client</span><span>Spend</span><span>Leads</span><span>Cost per lead</span></div>
+            <div class="dash-row"><span>Kovalam Bay Resorts</span><span>₹1,84,200</span><span>640</span><span>₹288</span></div>
+            <div class="dash-row"><span>Lumen Dental Care</span><span>₹96,400</span><span>310</span><span>₹311</span></div>
+            <div class="dash-row"><span>Malabar Spice Co.</span><span>₹72,900</span><span>270</span><span>₹270</span></div>
+          </div>
         </div>
-        <span class="howto-lens" aria-hidden="true"></span>
-        <svg class="howto-wire" aria-hidden="true"><defs><linearGradient id="howtoWire" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF6B35" stop-opacity="0"/><stop offset="1" stop-color="#FF6B35"/></linearGradient></defs><line stroke="url(#howtoWire)" stroke-width="2"/></svg>
-
-        <header class="howto-head">
-          <span class="howto-eyebrow">( How it works )</span>
-          <h2>From scattered ad managers to one clear view.</h2>
-        </header>
-        <p class="howto-count" aria-hidden="true"><b>01</b><span>/ 05</span></p>
-
-        <ol class="howto-steps">
-          <li class="howto-step is-on"><span class="howto-dot"></span><span class="howto-num">01</span><h3>Connect your ad accounts</h3><p>Sign in to each platform once. Access tokens are encrypted and never shown in the browser.</p></li>
-          <li class="howto-step"><span class="howto-dot"></span><span class="howto-num">02</span><h3>Organise by client</h3><p>Assign each ad account to a client. Results sync automatically, with the last sync time always visible.</p></li>
-          <li class="howto-step"><span class="howto-dot"></span><span class="howto-num">03</span><h3>Track and act</h3><p>Compare platforms, spot underperforming campaigns and make changes, with a full record of who did what.</p></li>
-          <li class="howto-step"><span class="howto-dot"></span><span class="howto-num">04</span><h3>Report to clients</h3><p>Cross-channel reports with clear metric definitions, ready to export and send.</p></li>
-          <li class="howto-step"><span class="howto-dot"></span><span class="howto-num">05</span><h3>Bill with GST</h3><p>Client ledgers, monthly budget pacing and GST invoices, kept separate from platform spend.</p></li>
-        </ol>
       </div>
     </div>
   </section>
 
-  <!-- ============ PLATFORMS ============ -->
-  <section class="intg" id="platforms">
-    <div class="intg-bg" aria-hidden="true"></div>
-    <div class="hud-container intg-inner">
-      <header class="intg-copy">
-        <span class="intg-eyebrow">Integrations</span>
-        <h2>Built around the platforms your <span>clients use</span></h2>
-        <p>Camply shows what each platform can and can't do through its API, so your team never wonders why a button is missing. Accounts that can't connect yet can still be reported manually.</p>
-        <a class="intg-btn" href="https://camply-tcee.onrender.com/accounts/signup/">Start with your accounts</a>
+  <!-- ============ TURNING POINT: words darken as they scroll past ============ -->
+  <section class="turn" aria-label="Why it matters">
+    <div class="wrap">
+      <p class="turn-line" data-words>Your clients never see the tabs, the exports or the late night. They see the report. Make it the clearest page they read all month.</p>
+    </div>
+  </section>
+
+  <!-- ============ THE WEEK ============ -->
+  <section class="week" id="how" aria-labelledby="week-title">
+    <div class="wrap week-head">
+      <h2 id="week-title"><span class="flame">One week,</span> start to finish.</h2>
+      <p class="lede">Follow Lakeside Media, a small agency in Thiruvananthapuram, and their client Kovalam Bay Resorts.</p>
+    </div>
+
+    <nav class="rail" aria-label="Days of the week">
+      <ol class="wrap rail-in">
+        <li><a href="#mon" data-day>Mon<span>day</span></a></li>
+        <li><a href="#tue" data-day>Tue<span>sday</span></a></li>
+        <li><a href="#wed" data-day>Wed<span>nesday</span></a></li>
+        <li><a href="#thu" data-day>Thu<span>rsday</span></a></li>
+        <li><a href="#fri" data-day>Fri<span>day</span></a></li>
+      </ol>
+    </nav>
+
+    <article class="day wrap" id="mon" data-chapter>
+      <div class="day-copy">
+        <h3><span class="flame">Monday.</span> Bring the accounts in.</h3>
+        <p>Connect Meta once and results sync on their own. For the other platforms, add the numbers by hand for now. Then give each ad account to the client it belongs to.</p>
+        <p class="aside">Access tokens are encrypted and never shown in the browser.</p>
+      </div>
+      <div class="panel panel-peach" aria-hidden="true">
+        <div class="ui">
+          <div class="ui-title">Ad accounts<span>Kovalam Bay Resorts</span></div>
+          <ul class="acc">
+            <li><i style="--c:#0866FF">M</i><span><b>Meta Ads</b>Synced 4 minutes ago</span><em class="ok">Live sync</em></li>
+            <li><i style="--c:#34A853">G</i><span><b>Google Ads</b>Updated today, 9:30</span><em>Manual</em></li>
+            <li><i style="--c:#111">T</i><span><b>TikTok Ads</b>No campaigns yet</span><em>Manual</em></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="day wrap" id="tue" data-chapter>
+      <div class="day-copy">
+        <h3><span class="flame">Tuesday.</span> Spot the one that's off.</h3>
+        <p>With every campaign in one list, the odd one out is easy to see. Monsoon offer is paying almost twice the average for each lead.</p>
+        <p class="aside">Spend, leads, cost per lead and ROAS, compared with the previous period.</p>
+      </div>
+      <div class="panel panel-grey" aria-hidden="true">
+        <div class="ui">
+          <div class="ui-title">Cost per lead<span>Average ₹288</span></div>
+          <ul class="cpl">
+            <li><span>Weekend stays<small>Meta</small></span><div><b style="--w:48%"></b></div><strong>₹250</strong></li>
+            <li><span>Search: Kovalam resorts<small>Google</small></span><div><b style="--w:54%"></b></div><strong>₹280</strong></li>
+            <li class="is-off"><span>Monsoon offer<small>Meta</small></span><div><b style="--w:100%"></b></div><strong>₹515</strong></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="day wrap" id="wed" data-chapter>
+      <div class="day-copy">
+        <h3><span class="flame">Wednesday.</span> Fix it, on the record.</h3>
+        <p>Arjun pauses the campaign from Camply. Nobody has to ask who switched it off, because the audit log already says.</p>
+        <p class="aside">Camply only shows the actions a platform allows. Pause and resume work on Meta today.</p>
+      </div>
+      <div class="panel panel-peach" aria-hidden="true">
+        <div class="ui">
+          <div class="ui-title">Monsoon offer<span>Meta Ads</span></div>
+          <div class="switch-row"><span class="state"><b class="s-on">Active</b><b class="s-off">Paused</b></span><span class="switch"><i></i></span></div>
+          <div class="log">
+            <p class="log-title">Audit log</p>
+            <p class="log-new"><span class="face">AM</span><span><b>Arjun Menon</b> paused Monsoon offer<small>Wednesday, 11:20 IST</small></span></p>
+            <p><span class="face">DT</span><span><b>Diya Thomas</b> synced Meta Ads<small>Wednesday, 9:05 IST</small></span></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day wrap" id="thu" data-chapter>
+      <div class="day-copy">
+        <h3><span class="flame">Thursday.</span> Answer before they ask.</h3>
+        <p>Remember Anita's question? Now she has her own login, with the same numbers your team sees and each metric explained in plain words.</p>
+        <p class="aside">Prefer a file? Export any report as CSV.</p>
+      </div>
+      <div class="panel panel-teal" aria-hidden="true">
+        <div class="ui">
+          <div class="ui-title">Kovalam Bay Resorts<span>Last 7 days</span></div>
+          <dl class="rep"><div><dt>Spend</dt><dd>₹1,84,200</dd></div><div><dt>Leads</dt><dd>640</dd></div><div><dt>Cost per lead</dt><dd>₹288</dd></div></dl>
+          <svg class="rep-chart" viewBox="0 0 400 120" preserveAspectRatio="none"><path class="area" d="M0 92 L66 80 L133 84 L200 58 L266 62 L333 34 L400 20 V120 H0Z"/><path class="line" d="M0 92 L66 80 L133 84 L200 58 L266 62 L333 34 L400 20"/></svg>
+          <div class="rep-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <p class="rep-def">Cost per lead: spend divided by the number of leads.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="day wrap" id="fri" data-chapter>
+      <span class="anchor" id="india"></span>
+      <div class="day-copy">
+        <h3><span class="flame">Friday.</span> Bill it and go home.</h3>
+        <p>Camply knows your client's state, so it picks the right GST. Amounts read in lakhs, and times are in IST.</p>
+        <div class="gst-pick" role="radiogroup" aria-label="Where is the client registered?" data-gst-pick>
+          <span>Try it: client in</span>
+          <button type="button" role="radio" aria-checked="true" data-state="Kerala" data-client="Kovalam Bay Resorts">Kerala</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="Tamil Nadu" data-client="Lumen Dental Care">Tamil Nadu</button>
+        </div>
+      </div>
+      <div class="panel panel-grey">
+        <div class="ui" data-invoice aria-live="polite">
+          <div class="ui-title">Tax invoice<span>CMP/2627/0001</span></div>
+          <dl class="inv-to"><div><dt>Billed to</dt><dd data-inv-client>Kovalam Bay Resorts</dd></div><div><dt>Place of supply</dt><dd data-inv-place>Kerala</dd></div></dl>
+          <dl class="inv-lines">
+            <div><dt>Ad management fee</dt><dd>₹25,000.00</dd></div>
+            <div data-tax="intra"><dt>CGST at 9%</dt><dd>₹2,250.00</dd></div>
+            <div data-tax="intra"><dt>SGST at 9%</dt><dd>₹2,250.00</dd></div>
+            <div data-tax="inter" hidden><dt>IGST at 18%</dt><dd>₹4,500.00</dd></div>
+            <div class="inv-total"><dt>Total</dt><dd>₹29,500.00</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+    <p class="wrap sample">Sample agency and sample figures.</p>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="sec" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="features-title"><span class="flame">Everything else</span> the week asks for.</h2>
       </header>
-      <ul class="intg-grid">
-        <li class="intg-tile is-on"><i data-lucide="infinity"></i><h3>Meta Ads</h3><p>Facebook and Instagram campaigns, ad sets and ads</p><span class="intg-status">Connected</span></li>
-        <li class="intg-tile"><i data-lucide="search"></i><h3>Google Ads</h3><p>Search, Performance Max and YouTube campaigns</p><span class="intg-status">Connected</span></li>
-        <li class="intg-tile"><i data-lucide="music-2"></i><h3>TikTok Ads</h3><p>Advertiser accounts, ad groups and creative results</p><span class="intg-status">Connected</span></li>
-        <li class="intg-tile"><i data-lucide="sparkles"></i><h3>ChatGPT Ads</h3><p>Campaigns on OpenAI Ads, where API access is available</p><span class="intg-status is-limited">Where available</span></li>
+      <ul class="feats">
+        <li><i data-lucide="layout-dashboard"></i><h3>One dashboard</h3><p>Spend, leads, cost per lead and ROAS across every client.</p></li>
+        <li><i data-lucide="image"></i><h3>Creative Studio</h3><p>Images, videos and copy in one library, with approvals.</p></li>
+        <li><i data-lucide="inbox"></i><h3>Lead inbox</h3><p>Follow every lead from new to won in one pipeline.</p></li>
+        <li><i data-lucide="workflow"></i><h3>Rules and alerts</h3><p>Set a rule once and get an alert when a campaign needs attention.</p></li>
+        <li><i data-lucide="indian-rupee"></i><h3>Client wallets</h3><p>A ledger and budget pacing for each client, kept apart from platform spend.</p></li>
+        <li><i data-lucide="users"></i><h3>Team and client logins</h3><p>The right role for each person, and only the clients they work on.</p></li>
+        <li><i data-lucide="link"></i><h3>UTM links</h3><p>Build tagged links so you know which ad brought each lead.</p></li>
+        <li><i data-lucide="sparkles"></i><h3>AI Copilot <em>Coming soon</em></h3><p>Ask about your campaigns in plain English.</p></li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ INDIA / GST ============ -->
-  <section class="bharat" id="india">
-    <div class="hud-container bharat-inner">
-      <div class="bharat-copy">
-        <span class="bharat-eyebrow">Made for Indian agencies</span>
-        <h2>Built for how India bills</h2>
-        <p>Rupees with lakh grouping, GST that knows your client's state, and reports in IST. No spreadsheet formulas to fix.</p>
-        <div class="bharat-actions">
-          <a class="bharat-btn" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free</a>
-          <span class="bharat-time">
-            <span class="bharat-time-icon"><i data-lucide="clock-3"></i></span>
-            <span><small>Reports run on IST</small><strong data-ist-clock>11:42 <small>PM IST</small></strong></span>
-          </span>
-        </div>
-      </div>
-
-      <div class="bharat-media" data-gst-demo>
-        <div class="bharat-back">
-          <span class="b-kicker">Client wallet · Kovalam Bay Resorts</span>
-          <strong class="bharat-amount">₹4,87,320</strong>
-          <span class="b-not">not <s>₹487,320</s> · lakhs and crores everywhere</span>
-          <div class="wallet-bar" role="img" aria-label="Wallet split: ad spend 62%, agency fee 21%, GST 4%, balance 13%">
-            <span style="--w:62%;--c:#FFF1E8"></span><span style="--w:21%;--c:#FF6B35"></span><span style="--w:4%;--c:#FF9F43"></span><span style="--w:13%;--c:#22B8A5"></span>
-          </div>
-          <ul class="wallet-legend">
-            <li><i style="--c:#FFF1E8"></i>Ad spend</li><li><i style="--c:#FF6B35"></i>Agency fee</li><li><i style="--c:#FF9F43"></i>GST</li><li><i style="--c:#22B8A5"></i>Balance</li>
-          </ul>
-        </div>
-
-        <div class="bharat-front">
-          <div class="gst-switch" role="radiogroup" aria-label="Where is the client registered?">
-            <span>Client in</span>
-            <button type="button" role="radio" aria-checked="true" class="is-on" data-state="Kerala">Kerala</button>
-            <button type="button" role="radio" aria-checked="false" data-state="Tamil Nadu">Tamil Nadu</button>
-          </div>
-          <article class="invoice hud-card" aria-live="polite" data-tilt>
-            <header class="inv-head">
-              <div>
-                <span class="inv-brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
-Lakeside Media</span>
-                <span class="inv-meta">GSTIN 32ABCDE1234F1Z5 · Thiruvananthapuram</span>
-              </div>
-              <div class="inv-title"><strong>TAX INVOICE</strong><span>CMP/2627/0001</span></div>
-            </header>
-            <div class="inv-to">
-              <div><small>Billed to</small><strong data-gst-client>Kovalam Bay Resorts</strong></div>
-              <div><small>Place of supply</small><strong data-gst-place>Kerala</strong></div>
-              <span class="inv-kind" data-gst-kind>Intra-state</span>
-            </div>
-            <dl class="inv-lines">
-              <dt>Ad management fee · SAC 998361</dt><dd>₹25,000.00</dd>
-              <dt data-tax="intra">CGST @ 9%</dt><dd data-tax="intra">₹2,250.00</dd>
-              <dt data-tax="intra">SGST @ 9%</dt><dd data-tax="intra">₹2,250.00</dd>
-              <dt data-tax="inter" hidden>IGST @ 18%</dt><dd data-tax="inter" hidden>₹4,500.00</dd>
-            </dl>
-            <div class="inv-total"><span>Total</span><strong>₹29,500.00</strong></div>
-            <span class="inv-stamp">PAID</span>
-          </article>
-        </div>
-        <p class="gst-caption">Switch the client's state. Camply picks <strong data-gst-rule>CGST + SGST</strong> automatically.</p>
-      </div>
+  <!-- ============ PLATFORMS ============
+       Keep the tags in step with backend/ads/adapters/ (only Meta has a live connector). -->
+  <section class="sec" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap plat">
+      <header class="sec-head">
+        <h2 id="platforms-title"><span class="flame">Four platforms.</span> No guessing what works.</h2>
+        <p class="lede">We tell you what each connection can do today, so nobody on your team wonders why a button is missing.</p>
+      </header>
+      <ul class="plat-list">
+        <li><h3>Meta Ads</h3><p>Automatic sync for Facebook and Instagram. Pause and resume campaigns.</p><span class="tag tag-live">Live sync</span></li>
+        <li><h3>Google Ads</h3><p>Add results by hand and report them beside Meta.</p><span class="tag">Manual for now</span></li>
+        <li><h3>TikTok Ads</h3><p>Add results by hand and report them beside Meta.</p><span class="tag">Manual for now</span></li>
+        <li><h3>ChatGPT Ads</h3><p>Add results by hand and report them beside Meta.</p><span class="tag">Manual for now</span></li>
+      </ul>
     </div>
   </section>
 
   <!-- ============ SECURITY ============ -->
-  <section class="secure" id="security">
-    <div class="hud-container">
-      <header class="secure-head">
-        <span class="secure-pill">Security</span>
-        <h2>Each client's data stays with that client.</h2>
-        <p>Separate workspaces, clear roles, two-step sign-in and a full record of every change, built in from the first login.</p>
-      </header>
-      <ul class="secure-stats">
-        <li class="sec-stat sec-hex" data-reveal>
-          <div class="sec-shape">
-            <svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,16 174,59 174,141 100,184 26,141 26,59" stroke-width="22" stroke-linejoin="round"/></svg>
-            <p class="sec-figure"><b>0</b><span>Clients shown that aren't yours</span></p>
-          </div>
-          <h3>Separate workspaces</h3>
-          <p>People only see the clients they are assigned to.</p>
-        </li>
-        <li class="sec-stat sec-pill" data-reveal>
-          <div class="sec-shape">
-            <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="4" width="152" height="192" rx="76"/></svg>
-            <p class="sec-figure"><b>7</b><span>Access roles</span></p>
-          </div>
-          <h3>Role-based access</h3>
-          <p>Owner, admin, campaign manager, analyst, finance, client and viewer.</p>
-        </li>
-        <li class="sec-stat sec-star" data-reveal>
-          <div class="sec-shape">
-            <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 18 C120 66 134 80 182 100 C134 120 120 134 100 182 C80 134 66 120 18 100 C66 80 80 66 100 18Z" stroke-width="30" stroke-linejoin="round"/></svg>
-            <p class="sec-figure"><b>2<small>-step</small></b><span>Sign-in</span></p>
-          </div>
-          <h3>Two-step verification</h3>
-          <p>Authenticator app sign-in and recovery codes.</p>
-        </li>
-        <li class="sec-stat sec-wave" data-reveal>
-          <div class="sec-shape">
-            <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100.0 7.0 L102.1 7.4 L104.1 8.4 L106.1 10.1 L107.9 12.2 L109.6 14.5 L111.3 16.9 L112.8 19.1 L114.3 21.0 L115.9 22.3 L117.6 23.0 L119.4 23.1 L121.4 22.6 L123.6 21.6 L125.9 20.3 L128.4 18.8 L131.0 17.5 L133.5 16.4 L136.0 15.7 L138.3 15.6 L140.4 16.2 L142.1 17.4 L143.4 19.3 L144.5 21.6 L145.2 24.3 L145.8 27.2 L146.2 30.0 L146.6 32.7 L147.2 35.0 L148.1 36.9 L149.3 38.2 L150.8 39.1 L152.9 39.5 L155.2 39.6 L157.9 39.4 L160.8 39.2 L163.7 39.1 L166.5 39.2 L169.0 39.7 L171.1 40.6 L172.7 42.0 L173.7 43.9 L174.2 46.1 L174.1 48.7 L173.6 51.4 L172.8 54.2 L172.0 57.0 L171.2 59.6 L170.7 61.9 L170.7 64.0 L171.2 65.7 L172.2 67.2 L173.9 68.4 L176.0 69.5 L178.5 70.5 L181.2 71.6 L183.8 72.8 L186.3 74.1 L188.4 75.6 L189.8 77.4 L190.7 79.3 L190.8 81.4 L190.2 83.6 L189.0 85.9 L187.4 88.2 L185.5 90.4 L183.5 92.5 L181.7 94.5 L180.3 96.4 L179.3 98.2 L179.0 100.0 L179.3 101.8 L180.3 103.6 L181.7 105.5 L183.5 107.5 L185.5 109.6 L187.4 111.8 L189.0 114.1 L190.2 116.4 L190.8 118.6 L190.7 120.7 L189.8 122.6 L188.4 124.4 L186.3 125.9 L183.8 127.2 L181.2 128.4 L178.5 129.5 L176.0 130.5 L173.9 131.6 L172.2 132.8 L171.2 134.3 L170.7 136.0 L170.7 138.1 L171.2 140.4 L172.0 143.0 L172.8 145.8 L173.6 148.6 L174.1 151.3 L174.2 153.9 L173.7 156.1 L172.7 158.0 L171.1 159.4 L169.0 160.3 L166.5 160.8 L163.7 160.9 L160.8 160.8 L157.9 160.6 L155.2 160.4 L152.9 160.5 L150.8 160.9 L149.3 161.8 L148.1 163.1 L147.2 165.0 L146.6 167.3 L146.2 170.0 L145.8 172.8 L145.2 175.7 L144.5 178.4 L143.4 180.7 L142.1 182.6 L140.4 183.8 L138.3 184.4 L136.0 184.3 L133.5 183.6 L131.0 182.5 L128.4 181.2 L125.9 179.7 L123.6 178.4 L121.4 177.4 L119.4 176.9 L117.6 177.0 L115.9 177.7 L114.3 179.0 L112.8 180.9 L111.3 183.1 L109.6 185.5 L107.9 187.8 L106.1 189.9 L104.1 191.6 L102.1 192.6 L100.0 193.0 L97.9 192.6 L95.9 191.6 L93.9 189.9 L92.1 187.8 L90.4 185.5 L88.7 183.1 L87.2 180.9 L85.7 179.0 L84.1 177.7 L82.4 177.0 L80.6 176.9 L78.6 177.4 L76.4 178.4 L74.1 179.7 L71.6 181.2 L69.0 182.5 L66.5 183.6 L64.0 184.3 L61.7 184.4 L59.6 183.8 L57.9 182.6 L56.6 180.7 L55.5 178.4 L54.8 175.7 L54.2 172.8 L53.8 170.0 L53.4 167.3 L52.8 165.0 L51.9 163.1 L50.7 161.8 L49.2 160.9 L47.1 160.5 L44.8 160.4 L42.1 160.6 L39.2 160.8 L36.3 160.9 L33.5 160.8 L31.0 160.3 L28.9 159.4 L27.3 158.0 L26.3 156.1 L25.8 153.9 L25.9 151.3 L26.4 148.6 L27.2 145.8 L28.0 143.0 L28.8 140.4 L29.3 138.1 L29.3 136.0 L28.8 134.3 L27.8 132.8 L26.1 131.6 L24.0 130.5 L21.5 129.5 L18.8 128.4 L16.2 127.2 L13.7 125.9 L11.6 124.4 L10.2 122.6 L9.3 120.7 L9.2 118.6 L9.8 116.4 L11.0 114.1 L12.6 111.8 L14.5 109.6 L16.5 107.5 L18.3 105.5 L19.7 103.6 L20.7 101.8 L21.0 100.0 L20.7 98.2 L19.7 96.4 L18.3 94.5 L16.5 92.5 L14.5 90.4 L12.6 88.2 L11.0 85.9 L9.8 83.6 L9.2 81.4 L9.3 79.3 L10.2 77.4 L11.6 75.6 L13.7 74.1 L16.2 72.8 L18.8 71.6 L21.5 70.5 L24.0 69.5 L26.1 68.4 L27.8 67.2 L28.8 65.7 L29.3 64.0 L29.3 61.9 L28.8 59.6 L28.0 57.0 L27.2 54.2 L26.4 51.4 L25.9 48.7 L25.8 46.1 L26.3 43.9 L27.3 42.0 L28.9 40.6 L31.0 39.7 L33.5 39.2 L36.3 39.1 L39.2 39.2 L42.1 39.4 L44.8 39.6 L47.1 39.5 L49.2 39.1 L50.7 38.2 L51.9 36.9 L52.8 35.0 L53.4 32.7 L53.8 30.0 L54.2 27.2 L54.8 24.3 L55.5 21.6 L56.6 19.3 L57.9 17.4 L59.6 16.2 L61.7 15.6 L64.0 15.7 L66.5 16.4 L69.0 17.5 L71.6 18.8 L74.1 20.3 L76.4 21.6 L78.6 22.6 L80.6 23.1 L82.4 23.0 L84.1 22.3 L85.7 21.0 L87.2 19.1 L88.7 16.9 L90.4 14.5 L92.1 12.2 L93.9 10.1 L95.9 8.4 L97.9 7.4Z"/></svg>
-            <p class="sec-figure"><b>100<small>%</small></b><span>Of changes logged</span></p>
-          </div>
-          <h3>Full audit log</h3>
-          <p>Every change records who made it, when, and the result.</p>
-        </li>
-      </ul>
+  <section class="sec" id="security" aria-labelledby="security-title">
+    <div class="wrap">
+      <div class="safe">
+        <h2 id="security-title">Each client's data <span class="flame">stays with that client.</span></h2>
+        <dl>
+          <div><dt>Separate workspaces</dt><dd>People only see the clients they are assigned to.</dd></div>
+          <div><dt>Seven roles</dt><dd>Owner, admin, campaign manager, analyst, finance, client and viewer.</dd></div>
+          <div><dt>Two-step sign-in</dt><dd>Use an authenticator app, with recovery codes as backup.</dd></div>
+          <div><dt>Full audit log</dt><dd>Every change records who made it, when, and the result.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="finale" aria-labelledby="finale-title">
-    <div class="hud-container">
-      <div class="finale-panel">
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <span class="sec-index">Your agency, organised</span>
-        <h2 id="finale-title">Bring every campaign into <span class="hl">one place</span></h2>
-        <p>Set up your agency workspace in a couple of minutes, add your clients, and see every platform side by side.</p>
-        <div class="finale-cta">
-          <a class="hud-btn hud-btn-primary" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free <i data-lucide="arrow-up-right"></i></a>
-          <a class="hud-btn hud-btn-ghost" href="https://camply-tcee.onrender.com/accounts/login/">Log in</a>
-        </div>
-        <ul class="finale-points">
-          <li><i data-lucide="zap"></i>Set up in minutes</li>
-          <li><i data-lucide="indian-rupee"></i>INR, GST and IST ready</li>
-          <li><i data-lucide="layers"></i>Meta, Google, TikTok &amp; ChatGPT Ads</li>
-        </ul>
+  <!-- ============ THE ENDING: the first scene again, with one tab ============ -->
+  <section class="end" aria-labelledby="end-title">
+    <div class="wrap">
+      <div class="one-tab" aria-hidden="true"><span><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
+Camply</span></div>
+      <h2 id="end-title"><span class="flame">Next Monday, 9:00.</span> One tab open.</h2>
+      <p class="lede">Set up your agency in a couple of minutes, add your first client, and start the week with the answer.</p>
+      <div class="actions">
+        <a class="btn-s" href="https://camply-tcee.onrender.com/accounts/signup/">Get started free</a>
+        <a class="btn-s btn-s-line" href="https://camply-tcee.onrender.com/accounts/login/">Log in</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="hud-footer">
-  <div class="hud-container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="hud-logo" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
-<span class="hud-logo-word">CAMPLY</span></a>
-        <p>Every campaign. One platform. The ad management workspace for agencies: Meta, Google, TikTok and ChatGPT Ads, budgets, GST invoices, approvals and leads, together.</p>
-      </div>
-      <nav aria-label="Product">
-        <h3>Product</h3>
-        <a href="#change">Why Camply</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#india">Built for India</a>
-      </nav>
-      <nav aria-label="Platforms">
-        <h3>Platforms</h3>
-        <a href="#platforms">Meta Ads</a><a href="#platforms">Google Ads</a><a href="#platforms">TikTok Ads</a><a href="#platforms">ChatGPT Ads</a>
-      </nav>
-      <nav aria-label="Account">
-        <h3>Account</h3>
-        <a href="https://camply-tcee.onrender.com/accounts/login/">Log in</a><a href="https://camply-tcee.onrender.com/accounts/signup/">Create an account</a><a href="https://camply-tcee.onrender.com/accounts/password/reset/">Forgot password</a>
-      </nav>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/><path d="M22.5 11.2a8 8 0 1 0 0 9.6" fill="none" stroke="#171923" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="16" r="2" fill="#171923"/></svg>
+Camply</a><p>Every campaign. One platform.</p></div>
+      <nav aria-label="Product"><h3>Product</h3><a href="#change">Why Camply</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#india">GST invoices</a></nav>
+      <nav aria-label="Good to know"><h3>Good to know</h3><a href="#platforms">Platforms</a><a href="#security">Security</a></nav>
+      <nav aria-label="Account"><h3>Account</h3><a href="https://camply-tcee.onrender.com/accounts/login/">Log in</a><a href="https://camply-tcee.onrender.com/accounts/signup/">Create an account</a><a href="https://camply-tcee.onrender.com/accounts/password/reset/">Forgot password</a></nav>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Camply · Made in Kerala, India</p>
-      <p class="footer-credit">Built by <a href="https://farsanaa.in" target="_blank" rel="noopener">Farsana N</a></p>
-      <p class="footer-locale"><span>INR</span><span>GST</span><span>IST</span></p>
-      <a class="footer-top" href="#top"><i data-lucide="arrow-up"></i>Back to top</a>
+    <div class="foot-end">
+      <p>© 2026 Camply. Made in Kerala, India.</p>
+      <p>Built by <a href="https://farsanaa.in" target="_blank" rel="noopener">Farsana N</a></p>
+      <a href="#top">Back to top</a>
     </div>
   </div>
-  <div class="footer-wordmark" aria-hidden="true">CAMPLY</div>
 </footer>
 
 </div>
 
   <script src="/static/vendor/lucide-0.469.0.min.js"></script>
   
-<script src="/static/js/hud.js" defer></script>
+<script src="/static/js/home.js" defer></script>
 
   <script src="/static/js/camply.js"></script>
 </body>

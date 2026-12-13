@@ -1,5 +1,11 @@
 /* Camply design system — tokens follow docs/Camply_Color_Palette_Guide.pdf */
 
+/* Overused Grotesk, SIL Open Font License (licence beside the file): one font across the site */
+@font-face {
+  font-family: "Overused Grotesk"; font-style: normal; font-weight: 300 900; font-display: swap;
+  src: url("../fonts/overused-grotesk.woff2") format("woff2");
+}
+
 :root {
   --orange: #FF6B35;
   --amber: #FF9F43;
@@ -32,8 +38,8 @@
   --shadow: 0 1px 2px rgba(23, 25, 35, 0.04), 0 4px 16px rgba(23, 25, 35, 0.05);
   --radius: 14px;
   --radius-sm: 10px;
-  --font-heading: "DM Sans", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-heading: "Overused Grotesk", system-ui, sans-serif;
+  --font-body: "Overused Grotesk", system-ui, sans-serif;
   color-scheme: light;
 }
 

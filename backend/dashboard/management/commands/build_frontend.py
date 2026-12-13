@@ -7,6 +7,7 @@ points every sign-in / sign-up link at the Django app (which stays on the backen
 Run it locally (DEBUG on) so static paths are plain, unhashed /static/... URLs.
 """
 
+import hashlib
 import os
 import re
 import shutil
@@ -52,10 +53,11 @@ class Command(BaseCommand):
         request.organization = None
         html = home(request).content.decode("utf-8")
         html = self._link_to_app(html, app_url)
+        html = self._version_static(html, out_dir)
         (out_dir / "index.html").write_text(html, encoding="utf-8")
 
         # 3. A simple not-found page and cache headers for Cloudflare.
-        (out_dir / "404.html").write_text(NOT_FOUND.replace("{APP}", app_url), encoding="utf-8")
+        (out_dir / "404.html").write_text(self._version_static(NOT_FOUND.replace("{APP}", app_url), out_dir), encoding="utf-8")
         (out_dir / "_headers").write_text(HEADERS, encoding="utf-8")
 
         files = sum(1 for p in out_dir.rglob("*") if p.is_file())
@@ -66,6 +68,15 @@ class Command(BaseCommand):
         """Send account links (/accounts/...) to the Django app; keep in-page anchors and static paths."""
         return re.sub(r'(href|action)="(/accounts/[^"]*)"', lambda m: f'{m.group(1)}="{app_url}{m.group(2)}"', html)
 
+    @staticmethod
+    def _version_static(html, out_dir):
+        """Add ?v=<content hash> to CSS, JS and image links, so a browser never pairs a new page with an
+        old cached file. Fonts are left alone: the preload must match the plain URL used in the CSS."""
+        def add(m):
+            digest = hashlib.sha256((out_dir / m.group(2).lstrip("/")).read_bytes()).hexdigest()[:10]
+            return f'{m.group(1)}="{m.group(2)}?v={digest}"'
+        return re.sub(r'(href|src)="(/static/[^"?]+\.(?:css|js|svg|png|webp))"', add, html)
+
 
 NOT_FOUND = """<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,7 +86,7 @@ NOT_FOUND = """<!doctype html>
 <p><a class="btn btn-primary" href="{APP}/accounts/login/">Sign in to Camply</a> <a class="btn" href="/">Home</a></p></div></body></html>
 """
 
-# Static file names aren't fingerprinted, so cache for an hour and let browsers revalidate.
+# Links carry a content hash (see _version_static); an hour's cache keeps anything else fresh.
 HEADERS = """/static/*
   Cache-Control: public, max-age=3600, must-revalidate
 /
